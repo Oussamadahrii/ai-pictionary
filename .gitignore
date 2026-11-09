@@ -1,0 +1,30 @@
+# Données brutes et intermédiaires (jamais commitées)
+ml/data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node / app
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Android
+app/android/app/build/
+app/android/.gradle/
+*.apk
+*.keystore
+
+# Environnement et éditeurs
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
