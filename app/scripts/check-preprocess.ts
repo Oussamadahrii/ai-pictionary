@@ -12,8 +12,11 @@
 // Usage : npm run check:preprocess [-- --configs 1.4:25,1.5:26]   (épaisseur:taille du dessin)
 // Node ≥ 22.18 exécute ce fichier TypeScript directement (suppression des types à la volée).
 
-import * as tf from '@tensorflow/tfjs';
+import '@tensorflow/tfjs-backend-cpu';
 import { setWasmPaths } from '@tensorflow/tfjs-backend-wasm';
+import { loadGraphModel } from '@tensorflow/tfjs-converter';
+import type { GraphModel } from '@tensorflow/tfjs-converter';
+import * as tf from '@tensorflow/tfjs-core';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -44,7 +47,7 @@ interface Sample {
 }
 
 /** Charge le graph model depuis le disque (tf.loadGraphModel n'accepte sinon que des URL). */
-async function loadModel(): Promise<tf.GraphModel> {
+async function loadModel(): Promise<GraphModel> {
   const modelJson = JSON.parse(await readFile(join(MODEL_DIR, 'model.json'), 'utf-8'));
   const weightSpecs = [];
   const buffers = [];
@@ -53,7 +56,7 @@ async function loadModel(): Promise<tf.GraphModel> {
     for (const path of group.paths) buffers.push(await readFile(join(MODEL_DIR, path)));
   }
   const weightData = new Uint8Array(Buffer.concat(buffers)).buffer;
-  return tf.loadGraphModel({ load: async () => ({ ...modelJson, weightSpecs, weightData }) });
+  return loadGraphModel({ load: async () => ({ ...modelJson, weightSpecs, weightData }) });
 }
 
 async function loadSamples(): Promise<{ classes: string[]; samples: Sample[] }> {
@@ -106,7 +109,7 @@ function pixelAgreement(images: Float32Array[], references: Float32Array[]) {
   return { meanAbsoluteError: absoluteError / (images.length * PIXELS), correlation: correlation / images.length };
 }
 
-async function accuracy(model: tf.GraphModel, images: Float32Array[], labels: number[]) {
+async function accuracy(model: GraphModel, images: Float32Array[], labels: number[]) {
   const best: number[][] = [];
   for (let start = 0; start < images.length; start += BATCH_SIZE) {
     const batch = images.slice(start, start + BATCH_SIZE);
