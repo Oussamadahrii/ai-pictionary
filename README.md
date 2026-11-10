@@ -3,8 +3,8 @@
 Une petite plateforme éducative pour enfants : on dessine, et une IA devine le dessin en temps
 réel. Le modèle tourne entièrement dans l'application, sans serveur.
 
-> Projet en cours de construction. Le pipeline ML (Phases 1 à 3) et le dessin libre avec l'IA en
-> direct (Phase 4) sont terminés ; les activités de jeu arrivent ensuite.
+> Projet en cours de construction. Le pipeline ML, l'application et ses activités (Phases 1 à 5)
+> sont terminés ; la CI, le déploiement web et l'APK Android arrivent ensuite.
 
 <p align="center">
   <img src="docs/accueil.png" alt="Accueil : une tuile par activité" width="260" />
