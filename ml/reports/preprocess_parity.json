@@ -1,0 +1,62 @@
+{
+  "samples": 10000,
+  "heldOut": 9349,
+  "retained": {
+    "lineWidth": 1.4,
+    "drawingSize": 25
+  },
+  "official": {
+    "top1": 0.9295111776660605,
+    "top3": 0.972938282169216
+  },
+  "results": [
+    {
+      "lineWidth": 1,
+      "drawingSize": 26,
+      "meanAbsoluteError": 0.08238254540719975,
+      "correlation": 0.7987007012134575,
+      "top1": 0.737298106749385,
+      "top3": 0.8915392020536956
+    },
+    {
+      "lineWidth": 2,
+      "drawingSize": 26,
+      "meanAbsoluteError": 0.05872885171047475,
+      "correlation": 0.9427161725516177,
+      "top1": 0.8619103647448925,
+      "top3": 0.9532570328377367
+    },
+    {
+      "lineWidth": 3,
+      "drawingSize": 26,
+      "meanAbsoluteError": 0.13667589038034256,
+      "correlation": 0.8164114150254983,
+      "top1": 0.6237030698470425,
+      "top3": 0.843726601775591
+    },
+    {
+      "lineWidth": 1.4,
+      "drawingSize": 26,
+      "meanAbsoluteError": 0.0571411895636775,
+      "correlation": 0.9040878694311303,
+      "top1": 0.9242699753984384,
+      "top3": 0.9706920526259493
+    },
+    {
+      "lineWidth": 1.4,
+      "drawingSize": 24,
+      "meanAbsoluteError": 0.04298474752682621,
+      "correlation": 0.9416740293450683,
+      "top1": 0.9237351588405177,
+      "top3": 0.9721895389881271
+    },
+    {
+      "lineWidth": 1.4,
+      "drawingSize": 25,
+      "meanAbsoluteError": 0.011846898606300237,
+      "correlation": 0.994951847614436,
+      "top1": 0.9250187185795272,
+      "top3": 0.9703711626911969
+    }
+  ]
+}
