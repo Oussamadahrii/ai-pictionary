@@ -1,0 +1,16 @@
+.drawing-canvas {
+  --pen-color: var(--app-ink);
+
+  display: block;
+  width: min(100%, 60vh);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 28px;
+  border: 4px dashed var(--app-border);
+  background: var(--app-paper);
+  cursor: crosshair;
+  /* Empêche le navigateur de faire défiler ou zoomer la page pendant qu'on dessine. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
