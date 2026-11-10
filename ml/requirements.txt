@@ -2,3 +2,6 @@ numpy==1.26.4
 matplotlib==3.9.2
 jupyter==1.1.1
 pytest==8.3.3
+# 2.15 est la dernière version livrée avec Keras 2 : tensorflowjs_converter ne gère pas encore
+# correctement les modèles Keras 3 (voir Phase 3).
+tensorflow==2.15.1
