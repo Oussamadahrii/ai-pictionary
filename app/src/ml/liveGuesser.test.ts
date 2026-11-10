@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Label } from './labels';
-import { createLiveGuesser } from './liveGuesser';
+import { NO_GUESS, createLiveGuesser } from './liveGuesser';
 import type { LiveGuesses, Predictor } from './liveGuesser';
 import type { Stroke } from './preprocess';
 
@@ -91,7 +91,7 @@ describe('createLiveGuesser', () => {
     guesser.update([]);
     await answer(0, [0.1, 0.9]);
 
-    expect(published).toEqual([]);
+    expect(published).toEqual([NO_GUESS]);
   });
 
   it('se corrige quand elle change d’avis entre deux prédictions', async () => {
