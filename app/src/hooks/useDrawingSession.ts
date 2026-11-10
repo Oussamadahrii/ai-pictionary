@@ -27,7 +27,7 @@ export function useDrawingSession(): DrawingSession {
 
 /** Phrase de la mascotte tant que le modèle n'est pas prêt, sinon `ready`. */
 export function modelSpeech(model: ClassifierState, ready: string): string {
-  if (model.status === 'loading') return 'Je me réveille… une seconde !';
-  if (model.status === 'error') return "Oups, je n'arrive pas à me réveiller. Recharge la page !";
+  if (model.status === 'loading') return 'Je me réveille… une seconde\u00A0!';
+  if (model.status === 'error') return "Oups, je n'arrive pas à me réveiller. Recharge la page\u00A0!";
   return ready;
 }

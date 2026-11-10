@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { HESITANT, SURE, aiSpeech, topGuesses } from './guesses';
 import type { Guess } from './guesses';
-import { parseLabels, withArticle } from './labels';
+import { itIs, parseLabels, withArticle } from './labels';
 import type { Label } from './labels';
 
 const LABELS: Label[] = [
@@ -16,6 +16,11 @@ const guess = (index: number, probability: number): Guess => ({ label: LABELS[in
 describe('labels', () => {
   it("accorde l'article", () => {
     expect(LABELS.map(withArticle)).toEqual(['un chat', 'une pomme', 'des lunettes', 'un soleil']);
+  });
+
+  it("accorde « c'est » / « ce sont »", () => {
+    expect(itIs(LABELS[1])).toBe("c'est une pomme");
+    expect(itIs(LABELS[2])).toBe('ce sont des lunettes');
   });
 
   it('accepte un labels.json bien formé', () => {

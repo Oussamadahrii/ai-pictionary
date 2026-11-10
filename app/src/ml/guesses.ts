@@ -1,7 +1,7 @@
 /**
  * Ce que l'IA « croit voir » et ce qu'elle dit à voix haute. Fonctions pures, testées.
  */
-import { withArticle } from './labels';
+import { capitalize, itIs, withArticle } from './labels';
 import type { Label } from './labels';
 
 export interface Guess {
@@ -23,10 +23,6 @@ export function topGuesses(probabilities: ArrayLike<number>, labels: readonly La
     .slice(0, k);
 }
 
-function capitalize(text: string): string {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
 /**
  * La phrase de l'IA, à partir de son top-3 actuel et de son avis précédent.
  *
@@ -41,10 +37,8 @@ export function aiSpeech(guesses: readonly Guess[], previous: Guess | null = nul
   const name = withArticle(best.label);
   if (best.probability >= SURE) {
     const changedMind = previous !== null && previous.probability >= SURE && previous.label.id !== best.label.id;
-    const itIs = best.label.article === 'des' ? 'ce sont' : "c'est";
-    return changedMind
-      ? `Non, attends… ${itIs} ${name}${NBSP}!`
-      : `Je sais${NBSP}! ${capitalize(itIs)} ${name}${NBSP}!`;
+    const sentence = itIs(best.label);
+    return changedMind ? `Non, attends… ${sentence}${NBSP}!` : `Je sais${NBSP}! ${capitalize(sentence)}${NBSP}!`;
   }
   if (best.probability >= HESITANT) {
     return second
