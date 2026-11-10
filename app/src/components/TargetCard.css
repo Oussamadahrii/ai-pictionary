@@ -1,0 +1,33 @@
+.target-card {
+  max-width: 560px;
+  margin: 0 auto 14px;
+  padding: 10px 16px 12px;
+  border-radius: var(--app-radius);
+  background: var(--ion-color-warning);
+  color: var(--ion-color-warning-contrast);
+  text-align: center;
+}
+
+.target-card__caption {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.target-card__word-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.target-card__word {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.target-card ion-button {
+  --color: var(--ion-color-warning-contrast);
+  margin: 0;
+}

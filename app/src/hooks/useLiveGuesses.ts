@@ -23,6 +23,6 @@ export function useLiveGuesses(strokes: readonly Stroke[], predictor: Predictor 
     guesser.current?.update(strokes);
   }, [strokes, predictor]);
 
-  // Dessin vide : l'IA attend, quelle que soit sa dernière réponse.
+  // Dessin vide : l'IA attend, même avant que l'effacement ait été transmis au guesser.
   return strokes.length === 0 ? NO_GUESS : live;
 }

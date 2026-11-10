@@ -1,8 +1,8 @@
-.free-draw__board {
+.drawing-board__canvas {
   position: relative;
 }
 
-.free-draw__spinner {
+.drawing-board__spinner {
   position: absolute;
   inset: 0;
   margin: auto;
@@ -11,7 +11,7 @@
   color: var(--ion-color-primary);
 }
 
-.free-draw__actions {
+.drawing-board__actions {
   display: flex;
   justify-content: center;
   gap: 12px;

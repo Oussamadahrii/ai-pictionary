@@ -61,8 +61,13 @@ export function createLiveGuesser(
 
   return {
     update(strokes) {
-      if (strokes.length === 0) reset();
-      else predict(strokes);
+      if (strokes.length > 0) {
+        predict(strokes);
+        return;
+      }
+      // Dessin effacé : l'IA oublie tout, sinon son ancienne réponse réapparaîtrait au trait suivant.
+      reset();
+      publish(NO_GUESS);
     },
     dispose: reset,
   };

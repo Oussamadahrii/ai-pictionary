@@ -12,6 +12,16 @@ export function withArticle(label: Label): string {
   return `${label.article} ${label.fr}`;
 }
 
+/** « c'est une pomme », « ce sont des lunettes ». */
+export function itIs(label: Label): string {
+  return `${label.article === 'des' ? 'ce sont' : "c'est"} ${withArticle(label)}`;
+}
+
+/** Première lettre en majuscule, pour un début de phrase. */
+export function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 /** Vérifie la forme de labels.json : l'ordre doit correspondre aux sorties du modèle. */
 export function parseLabels(data: unknown): Label[] {
   if (!Array.isArray(data)) throw new Error('labels.json doit contenir un tableau');

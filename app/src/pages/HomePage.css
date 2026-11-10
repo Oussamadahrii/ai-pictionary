@@ -24,6 +24,8 @@
 }
 
 .home__activity {
+  box-sizing: border-box;
+  height: 100%; /* toutes les tuiles d'une même ligne ont la même hauteur */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -40,6 +42,7 @@
 
 .home__link {
   display: block;
+  height: 100%;
 }
 
 .home__link:active .home__activity {
