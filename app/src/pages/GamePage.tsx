@@ -1,16 +1,8 @@
-import {
-  IonBackButton,
-  IonButton,
-  IonButtons,
-  IonContent,
-  IonHeader,
-  IonPage,
-  IonProgressBar,
-  IonTitle,
-  IonToolbar,
-} from '@ionic/react';
+import { IonButton, IonContent, IonPage, IonProgressBar } from '@ionic/react';
 import { useEffect, useReducer, useRef, useState } from 'react';
 
+import AppHeader from '../components/AppHeader';
+import type { LeaveConfirmation } from '../components/AppHeader';
 import DrawingBoard from '../components/DrawingBoard';
 import StrokesThumbnail from '../components/StrokesThumbnail';
 import TargetCard from '../components/TargetCard';
@@ -18,6 +10,7 @@ import { INITIAL_GAME, MAX_SCORE, ROUNDS, ROUND_MS, currentTarget, gameReducer, 
 import type { RoundResult } from '../game/game';
 import { pickDistinct } from '../game/words';
 import { modelSpeech, useDrawingSession } from '../hooks/useDrawingSession';
+import { useGoHome } from '../hooks/useGoHome';
 import { capitalize, itIs, withArticle } from '../ml/labels';
 import { celebrate } from '../platform/haptics';
 import { speak } from '../platform/speech';
@@ -26,6 +19,11 @@ import './GamePage.css';
 
 const NBSP = '\u00A0';
 const TICK_MS = 100;
+
+const LEAVE_GAME: LeaveConfirmation = {
+  header: `Tu veux arrêter la partie${NBSP}?`,
+  message: 'Les points de cette partie ne seront pas gardés.',
+};
 
 function roundOverSpeech(result: RoundResult): string {
   if (result.won) return `Bravo${NBSP}! ${capitalize(itIs(result.target))}${NBSP}! +${result.points} points`;
@@ -41,6 +39,9 @@ const GamePage: React.FC = () => {
   const [game, dispatch] = useReducer(gameReducer, INITIAL_GAME);
   // Meilleur score d'avant la partie, pour annoncer un éventuel record sur l'écran de fin.
   const [previousBest, setPreviousBest] = useState(0);
+  // Chronomètre en pause pendant que l'enfant répond à « Tu veux arrêter la partie ? ».
+  const [paused, setPaused] = useState(false);
+  const goHome = useGoHome();
 
   // Le chronomètre lit le dessin le plus récent sans redémarrer à chaque trait.
   const strokes = useRef(session.drawing.strokes);
@@ -50,7 +51,7 @@ const GamePage: React.FC = () => {
 
   const playing = game.phase === 'playing';
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || paused) return;
     let last = performance.now();
     const timer = setInterval(() => {
       const now = performance.now();
@@ -58,7 +59,7 @@ const GamePage: React.FC = () => {
       last = now;
     }, TICK_MS);
     return () => clearInterval(timer);
-  }, [playing]);
+  }, [playing, paused]);
 
   // Chaque nouvelle réponse de l'IA est transmise au jeu, qui décide si la manche est gagnée.
   useEffect(() => {
@@ -90,14 +91,11 @@ const GamePage: React.FC = () => {
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonButtons slot="start">
-            <IonBackButton defaultHref="/accueil" text="" />
-          </IonButtons>
-          <IonTitle>Devine mon dessin</IonTitle>
-        </IonToolbar>
-      </IonHeader>
+      <AppHeader
+        title="Devine mon dessin"
+        confirmLeave={playing || game.phase === 'roundOver' ? LEAVE_GAME : undefined}
+        onConfirmOpenChange={setPaused}
+      />
       <IonContent className="ion-padding">
         {game.phase === 'intro' && (
           <section className="game__panel">
@@ -186,7 +184,7 @@ const GamePage: React.FC = () => {
             <IonButton size="large" expand="block" onClick={start}>
               Rejouer
             </IonButton>
-            <IonButton size="large" expand="block" fill="outline" routerLink="/accueil" routerDirection="back">
+            <IonButton size="large" expand="block" fill="outline" onClick={goHome}>
               Retour à l'accueil
             </IonButton>
           </section>

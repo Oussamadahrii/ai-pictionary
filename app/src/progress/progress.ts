@@ -6,6 +6,9 @@ import type { RoundResult } from '../game/game';
 
 export type Language = 'fr' | 'en';
 
+/** Nombre de mots du modèle, tant que labels.json n'est pas chargé (cohérent avec ml/categories.txt). */
+export const WORD_COUNT = 50;
+
 export interface Progress {
   /** Identifiants (ex. « apple ») des mots reconnus par l'IA, par langue. */
   readonly learned: { readonly fr: readonly string[]; readonly en: readonly string[] };

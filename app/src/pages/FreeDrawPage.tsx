@@ -1,5 +1,6 @@
-import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import { IonContent, IonPage } from '@ionic/react';
 
+import AppHeader from '../components/AppHeader';
 import DrawingBoard from '../components/DrawingBoard';
 import { useDrawingSession } from '../hooks/useDrawingSession';
 
@@ -9,14 +10,7 @@ const FreeDrawPage: React.FC = () => {
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonButtons slot="start">
-            <IonBackButton defaultHref="/accueil" text="" />
-          </IonButtons>
-          <IonTitle>Dessin libre</IonTitle>
-        </IonToolbar>
-      </IonHeader>
+      <AppHeader title="Dessin libre" />
       <IonContent className="ion-padding">
         <DrawingBoard session={session} />
       </IonContent>

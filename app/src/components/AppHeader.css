@@ -1,0 +1,25 @@
+/*
+ * Bouton « Accueil » : grand et coloré, facile à trouver et à toucher pour un enfant.
+ * Le sélecteur est volontairement précis : Ionic applique ses propres styles aux boutons pleins
+ * d'une barre d'outils (coins presque carrés, couleurs de la barre), qu'il faut surpasser.
+ */
+ion-toolbar ion-buttons ion-button.app-header__home.button-solid {
+  /* Ionic peint ce bouton avec les couleurs de la barre : on les redéfinit pour lui seul
+     (fond blanc, texte violet). */
+  --ion-toolbar-color: var(--app-paper);
+  --ion-toolbar-background: var(--ion-color-primary);
+  --border-radius: 999px;
+  --box-shadow: 0 3px 0 var(--app-border);
+  --padding-start: 12px;
+  --padding-end: 14px;
+  min-height: 44px;
+  margin-inline-start: 8px;
+  font-size: 1rem;
+}
+
+/* Sur un petit écran, le titre plus petit laisse la place au bouton. */
+@media (max-width: 400px) {
+  ion-toolbar ion-title {
+    font-size: 1.05rem;
+  }
+}

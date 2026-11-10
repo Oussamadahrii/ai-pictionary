@@ -66,6 +66,13 @@ ion-button {
   letter-spacing: 0;
 }
 
+/* Boutons des alertes (« Je continue », « Oui, arrêter ») : pas de majuscules, comme le reste. */
+.alert-button {
+  text-transform: none !important;
+  font-weight: 600 !important;
+  font-size: 1.05rem !important;
+}
+
 ion-title {
   font-weight: 700;
 }
@@ -93,4 +100,14 @@ ion-app::before {
   height: var(--ion-safe-area-top, 0px);
   background: var(--app-sky);
   z-index: 1000;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
