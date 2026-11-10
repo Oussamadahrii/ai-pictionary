@@ -1,0 +1,13 @@
+{
+  "name": "ai-pictionary-model-benchmark",
+  "private": true,
+  "description": "Mesure les modèles TF.js exportés (accuracy, concordance avec Keras, temps d'inférence)",
+  "type": "module",
+  "scripts": {
+    "benchmark": "node benchmark.mjs"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "4.22.0",
+    "@tensorflow/tfjs-backend-wasm": "4.22.0"
+  }
+}
