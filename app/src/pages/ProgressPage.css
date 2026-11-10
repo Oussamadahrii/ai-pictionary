@@ -1,0 +1,91 @@
+.progress__counters,
+.progress__badges,
+.progress__words {
+  margin: 0 auto;
+  padding: 0;
+  max-width: 720px;
+  list-style: none;
+}
+
+.progress__counters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.progress__counters li,
+.progress__badges li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 10px;
+  border-radius: var(--app-radius);
+  background: var(--app-paper);
+  box-shadow: 0 4px 0 var(--app-border);
+  text-align: center;
+}
+
+.progress__counters span {
+  font-size: 2rem;
+}
+
+.progress__counters strong {
+  font-size: 1.5rem;
+  color: var(--ion-color-primary);
+}
+
+.progress__title {
+  max-width: 720px;
+  margin: 28px auto 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.progress__badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.progress__badges li {
+  opacity: 0.5;
+  font-size: 0.95rem;
+}
+
+.progress__badges li.progress__badge--earned {
+  opacity: 1;
+  box-shadow: 0 4px 0 var(--ion-color-warning);
+}
+
+.progress__badge-emoji {
+  font-size: 2.4rem;
+}
+
+.progress__words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progress__words li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--ion-color-success);
+  color: var(--ion-color-success-contrast);
+  font-weight: 600;
+}
+
+.progress__empty {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

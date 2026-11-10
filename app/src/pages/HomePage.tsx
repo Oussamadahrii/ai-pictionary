@@ -6,7 +6,7 @@ interface Activity {
   readonly emoji: string;
   readonly title: string;
   readonly description: string;
-  /** Absent : l'activité arrive bientôt (Phase 5). */
+  /** Absent : l'activité arrive bientôt. */
   readonly path?: string;
 }
 
@@ -17,10 +17,10 @@ const ACTIVITIES: readonly Activity[] = [
     description: "Dessine ce que tu veux, l'IA devine\u00A0!",
     path: '/dessin',
   },
-  { emoji: '⏱️', title: 'Devine mon dessin', description: 'Six mots, vingt secondes chacun.' },
-  { emoji: '📚', title: 'Apprends les mots', description: 'Écoute un mot, puis dessine-le.' },
-  { emoji: '🌍', title: 'Dessine en anglais', description: 'Un mot en anglais, à toi de jouer.' },
-  { emoji: '⭐', title: 'Ma progression', description: 'Tes mots appris et tes badges.' },
+  { emoji: '⏱️', title: 'Devine mon dessin', description: 'Six mots, vingt secondes chacun.', path: '/jeu' },
+  { emoji: '📚', title: 'Apprends les mots', description: 'Écoute un mot, puis dessine-le.', path: '/mots' },
+  { emoji: '🌍', title: 'Dessine en anglais', description: 'Un mot en anglais, à toi de jouer.', path: '/anglais' },
+  { emoji: '⭐', title: 'Ma progression', description: 'Tes mots appris et tes badges.', path: '/progression' },
 ];
 
 /** Accueil de la plateforme : une grande tuile par activité. */
