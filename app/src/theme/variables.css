@@ -69,3 +69,28 @@ ion-button {
 ion-title {
   font-weight: 700;
 }
+
+/*
+ * Zones de sécurité : sur mobile, l'app s'affiche sous la barre d'état et la barre de navigation
+ * d'Android. Ionic expose leur hauteur dans --ion-safe-area-* ; on les ajoute aux marges pour que
+ * rien ne passe dessous (sur ordinateur, elles valent 0).
+ */
+ion-content.ion-padding {
+  --padding-bottom: calc(16px + var(--ion-safe-area-bottom, 0px));
+}
+
+/* Pages sans barre de titre (l'accueil) : la barre d'outils ne gère pas la marge du haut pour elles. */
+ion-content.ion-padding.app-no-header {
+  --padding-top: calc(16px + var(--ion-safe-area-top, 0px));
+}
+
+/* Bande de la couleur du fond derrière la barre d'état : le contenu qui défile ne passe plus sous
+   l'heure et la batterie (hauteur nulle sur ordinateur). */
+ion-app::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--ion-safe-area-top, 0px);
+  background: var(--app-sky);
+  z-index: 1000;
+}

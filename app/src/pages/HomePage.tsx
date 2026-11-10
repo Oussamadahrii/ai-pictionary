@@ -26,7 +26,7 @@ const ACTIVITIES: readonly Activity[] = [
 /** Accueil de la plateforme : une grande tuile par activité. */
 const HomePage: React.FC = () => (
   <IonPage>
-    <IonContent className="ion-padding">
+    <IonContent className="ion-padding app-no-header">
       <header className="home__header">
         <h1 className="home__title">
           Coucou&nbsp;! <span aria-hidden="true">👋</span>
