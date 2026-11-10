@@ -1,6 +1,9 @@
 import json
 
-from download_strokes import parse_drawings, strokes_url
+import numpy as np
+
+from download_strokes import TEST, TRAIN, UNUSED, VAL, parse_drawings, split_membership, strokes_url
+from preprocessing import PER_CLASS, RATIOS, SEED, split_class
 
 
 def line(key: str) -> bytes:
@@ -27,3 +30,16 @@ def test_parse_drawings_keeps_only_id_and_strokes_up_to_the_limit():
         {"key_id": "1", "drawing": [[[0, 10], [0, 5]]]},
         {"key_id": "2", "drawing": [[[0, 10], [0, 5]]]},
     ]
+
+
+def test_split_membership_replays_the_dataset_split():
+    n_available, count, label = 20_000, 3_000, 7
+    train, val, test = split_class(n_available, PER_CLASS, RATIOS, np.random.default_rng([SEED, label]))
+
+    membership = split_membership(n_available, count, label)
+
+    expected = np.full(count, UNUSED)
+    for split, indices in ((TRAIN, train), (VAL, val), (TEST, test)):
+        expected[indices[indices < count]] = split
+    np.testing.assert_array_equal(membership, expected)
+    assert set(membership) == {TRAIN, VAL, TEST, UNUSED}

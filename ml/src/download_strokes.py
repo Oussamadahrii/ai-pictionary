@@ -19,7 +19,17 @@ from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-from preprocessing import CATEGORIES_PATH, load_categories
+import numpy as np
+
+from preprocessing import (
+    CATEGORIES_PATH,
+    PER_CLASS as DATASET_PER_CLASS,
+    RATIOS,
+    RAW_DIR,
+    SEED,
+    load_categories,
+    split_class,
+)
 
 ML_DIR = Path(__file__).resolve().parents[1]
 STROKES_DIR = ML_DIR / "data" / "strokes"
@@ -64,11 +74,49 @@ def download_strokes(name: str, output_dir: Path, per_class: int) -> bool:
     return True
 
 
+# Jeu dans lequel preprocessing.py a placé chaque dessin.
+TRAIN, VAL, TEST, UNUSED = 0, 1, 2, 3
+
+
+def split_membership(n_available: int, count: int, label: int, seed: int = SEED) -> np.ndarray:
+    """Jeu (TRAIN, VAL, TEST ou UNUSED) des `count` premiers dessins d'une classe.
+
+    Rejoue exactement le tirage de preprocessing.build_splits (même générateur par classe).
+    """
+    rng = np.random.default_rng([seed, label])
+    membership = np.full(count, UNUSED, dtype=np.uint8)
+    for split, indices in zip((TRAIN, VAL, TEST), split_class(n_available, DATASET_PER_CLASS, RATIOS, rng)):
+        membership[indices[indices < count]] = split
+    return membership
+
+
+def export_references(names: list[str], raw_dir: Path, output_dir: Path, count: int) -> None:
+    """Exporte, pour les `count` premiers dessins de chaque classe, l'image officielle 28×28 et
+    son jeu d'appartenance.
+
+    Les fichiers .npy et .ndjson de Quick, Draw! listent les dessins dans le même ordre :
+    l'image i du .npy est le rendu officiel du tracé i. On peut donc comparer pixel par pixel
+    le rendu de l'application au rendu de Google, et exclure les dessins vus à l'entraînement.
+
+    references.bin : uint8 (classes × count × 784) ; splits.bin : uint8 (classes × count).
+    """
+    references, splits = [], []
+    for label, name in enumerate(names):
+        bitmaps = np.load(raw_dir / f"{name}.npy", mmap_mode="r")
+        references.append(np.asarray(bitmaps[:count], dtype=np.uint8))
+        splits.append(split_membership(len(bitmaps), count, label))
+    np.stack(references).tofile(output_dir / "references.bin")
+    np.stack(splits).tofile(output_dir / "splits.bin")
+    meta = {"classes": names, "per_class": count, "size": 28, "splits": ["train", "val", "test", "unused"]}
+    (output_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--categories", type=Path, default=CATEGORIES_PATH)
     parser.add_argument("--output", type=Path, default=STROKES_DIR)
     parser.add_argument("--per-class", type=int, default=PER_CLASS)
+    parser.add_argument("--raw-dir", type=Path, default=RAW_DIR)
     args = parser.parse_args()
 
     names = [category.name for category in load_categories(args.categories)]
@@ -78,6 +126,9 @@ def main() -> None:
             executor.map(lambda name: download_strokes(name, args.output, args.per_class), names)
         )
     print(f"{sum(results)} téléchargées, {len(results) - sum(results)} déjà présentes ({args.output})")
+
+    export_references(names, args.raw_dir, args.output, args.per_class)
+    print(f"Images de référence et jeux d'appartenance : {args.output / 'meta.json'}")
 
 
 if __name__ == "__main__":
