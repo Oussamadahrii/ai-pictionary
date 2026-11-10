@@ -1,0 +1,42 @@
+.guess-bars {
+  list-style: none;
+  margin: 16px auto 0;
+  padding: 0;
+  max-width: 560px;
+  min-height: 7.5rem; /* place réservée : la page ne saute pas quand les barres apparaissent */
+}
+
+.guess-bars__item {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 3.5rem;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.guess-bars__name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guess-bars__track {
+  height: 18px;
+  border-radius: 9px;
+  background: var(--app-paper);
+  overflow: hidden;
+}
+
+.guess-bars__fill {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  transition: width 0.25s ease;
+}
+
+.guess-bars__percent {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

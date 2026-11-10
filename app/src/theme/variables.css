@@ -1,2 +1,71 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+/*
+ * Thème enfantin : couleurs vives et contrastées, coins très arrondis, grande police ronde.
+ * Les couleurs Ionic (primary, secondary…) sont redéfinies pour que tous les composants suivent.
+ * Documentation : https://ionicframework.com/docs/theming/colors
+ */
+
+:root {
+  /* Couleurs propres à l'app */
+  --app-ink: #3b2a72; /* violet foncé : texte et trait du crayon */
+  --app-paper: #ffffff;
+  --app-sky: #fff6e5; /* fond crème, plus doux que le blanc */
+  --app-border: #c9b8ff;
+  --app-radius: 24px;
+
+  --ion-font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --ion-background-color: var(--app-sky);
+  --ion-text-color: var(--app-ink);
+  --ion-toolbar-background: transparent;
+  --ion-toolbar-border-color: transparent;
+
+  /* Violet : couleur principale */
+  --ion-color-primary: #7c4dff;
+  --ion-color-primary-rgb: 124, 77, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #6d44e0;
+  --ion-color-primary-tint: #895fff;
+
+  /* Orange : actions secondaires */
+  --ion-color-secondary: #ff8a3d;
+  --ion-color-secondary-rgb: 255, 138, 61;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #e07936;
+  --ion-color-secondary-tint: #ff9650;
+
+  /* Turquoise : réussite */
+  --ion-color-success: #1fbf8f;
+  --ion-color-success-rgb: 31, 191, 143;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #1ba87e;
+  --ion-color-success-tint: #35c59a;
+
+  /* Jaune : mise en avant */
+  --ion-color-warning: #ffc83d;
+  --ion-color-warning-rgb: 255, 200, 61;
+  --ion-color-warning-contrast: #3b2a72;
+  --ion-color-warning-contrast-rgb: 59, 42, 114;
+  --ion-color-warning-shade: #e0b036;
+  --ion-color-warning-tint: #ffce50;
+
+  /* Rose : actions d'effacement */
+  --ion-color-danger: #ff5c8a;
+  --ion-color-danger-rgb: 255, 92, 138;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #e05179;
+  --ion-color-danger-tint: #ff6c96;
+}
+
+ion-button {
+  --border-radius: var(--app-radius);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+ion-title {
+  font-weight: 700;
+}

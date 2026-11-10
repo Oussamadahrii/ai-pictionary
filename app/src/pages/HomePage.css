@@ -1,0 +1,66 @@
+.home__header {
+  text-align: center;
+  margin: 24px 0 28px;
+}
+
+.home__title {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.home__subtitle {
+  margin: 4px 0 0;
+  font-size: 1.3rem;
+}
+
+.home__activities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.home__activity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 12px;
+  border-radius: var(--app-radius);
+  background: var(--app-paper);
+  box-shadow: 0 6px 0 var(--app-border);
+  color: var(--app-ink);
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.home__link {
+  display: block;
+}
+
+.home__link:active .home__activity {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--app-border);
+}
+
+.home__activity--soon {
+  opacity: 0.55;
+}
+
+.home__emoji {
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.home__activity-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.home__activity-description {
+  font-size: 0.95rem;
+}
