@@ -17,7 +17,8 @@
     "test:unit:watch": "vitest",
     "test:e2e": "playwright test",
     "sync-model": "node scripts/sync-model.mjs",
-    "check:preprocess": "node scripts/check-preprocess.ts"
+    "check:preprocess": "node scripts/check-preprocess.ts",
+    "build:e2e-drawings": "node scripts/build-e2e-drawings.ts"
   },
   "dependencies": {
     "@capacitor-community/text-to-speech": "8.0.2",
