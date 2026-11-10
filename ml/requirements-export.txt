@@ -1,0 +1,16 @@
+# Dépendances de l'export TensorFlow.js (Phase 3), en plus de requirements.txt.
+#
+# tensorflowjs déclare des dépendances inutiles pour convertir un modèle Keras, dont
+# tensorflow-decision-forests qui n'existe pas sous Windows : pip ne peut alors rien résoudre.
+# On installe donc tensorflowjs SANS ses dépendances, puis uniquement celles qu'il importe :
+#
+#   pip install -r ml/requirements-export.txt
+#   pip install --no-deps tensorflowjs==4.17.0
+#
+# Versions choisies pour ne pas toucher à TensorFlow 2.15 / NumPy 1.26 (requirements.txt).
+jax==0.4.23
+jaxlib==0.4.23
+scipy==1.17.1
+tensorflow-hub==0.15.0
+importlib_resources==7.1.0
+six==1.17.0
