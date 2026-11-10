@@ -108,6 +108,31 @@ traits (Pointer Events) → preprocess.ts → image 28×28 → TF.js (WebGL) →
 - **Chargement léger** : seuls les modules TF.js nécessaires à l'inférence sont importés
   (core, converter, backends WebGL et CPU).
 
+### Les activités
+
+| Activité | Principe |
+|---|---|
+| 🎨 **Dessin libre** | On dessine ce qu'on veut ; l'IA commente en direct. |
+| ⏱️ **Devine mon dessin** | 6 mots imposés, 20 secondes chacun. Manche gagnée si l'IA place le mot en premier avec au moins 60 % de confiance ; 10 points par seconde restante. Récapitulatif des 6 dessins et de ce que l'IA a cru voir, meilleur score sauvegardé. |
+| 📚 **Apprends les mots** | Un mot avec son article (« une pomme »), lu à voix haute, à dessiner sans chrono. Indices pour les mots que le modèle confond le plus. |
+| 🌍 **Dessine en anglais** | Le mot est donné et prononcé en anglais ; la traduction est révélée quand l'IA reconnaît le dessin. |
+| ⭐ **Ma progression** | Mots appris en français et en anglais, meilleur score, badges. |
+
+<p align="center">
+  <img src="docs/jeu.png" alt="Devine mon dessin : une manche perdue, l'IA a cru voir une carotte" width="220" />
+  &nbsp;
+  <img src="docs/anglais.png" alt="Dessine en anglais : lightning, en français un éclair" width="220" />
+  &nbsp;
+  <img src="docs/progression.png" alt="Ma progression : compteurs et badges" width="220" />
+</p>
+
+Chaque activité a sa logique dans un **reducer pur** ([game.ts](app/src/game/game.ts),
+[practice.ts](app/src/words/practice.ts), [progress.ts](app/src/progress/progress.ts)). Le temps
+n'y est jamais lu : la page envoie des actions `tick`, ce qui permet de tester une partie entière
+en quelques millisecondes. La progression est partagée entre les écrans par un Context React et
+sauvegardée avec Capacitor Preferences (stockage natif sur Android, `localStorage` sur le web).
+La vibration de victoire (Capacitor Haptics) n'est active que dans l'app mobile.
+
 ### Un prétraitement vérifié contre le dataset
 
 Le point critique d'un tel projet : l'image envoyée au modèle doit ressembler exactement à celles de
@@ -139,7 +164,7 @@ cd app
 npm install
 npm run dev                # http://localhost:5173
 
-npm run test:unit          # Vitest : prétraitement, reducer, throttle, phrases de l'IA…
+npm run test:unit          # Vitest : prétraitement, règles du jeu, progression, phrases de l'IA…
 npm run test:e2e           # Playwright (npx playwright install chromium la première fois)
 npm run lint
 npm run build
