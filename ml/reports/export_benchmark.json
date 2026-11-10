@@ -1,0 +1,31 @@
+{
+  "tfjs": "4.22.0",
+  "backend": "wasm",
+  "samples": 5000,
+  "results": [
+    {
+      "variant": "float32",
+      "sizeKb": 1159,
+      "top1": 0.925,
+      "top3": 0.9698,
+      "agreement": 1,
+      "latencyMs": 1.9112000000004628
+    },
+    {
+      "variant": "float16",
+      "sizeKb": 587,
+      "top1": 0.9252,
+      "top3": 0.9698,
+      "agreement": 0.9994,
+      "latencyMs": 1.773799999999028
+    },
+    {
+      "variant": "uint8",
+      "sizeKb": 302,
+      "top1": 0.9258,
+      "top3": 0.9694,
+      "agreement": 0.9962,
+      "latencyMs": 1.8087000000014086
+    }
+  ]
+}
