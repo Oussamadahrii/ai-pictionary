@@ -3,8 +3,8 @@
 Un jeu éducatif pour enfants : on dessine un mot imposé, et une IA essaie de deviner le dessin en
 temps réel. Le modèle tourne entièrement dans l'application, sans serveur.
 
-> Projet en cours de construction. Les données (Phase 1) et l'entraînement du modèle (Phase 2) sont
-> terminés ; l'export web et l'application arrivent ensuite.
+> Projet en cours de construction. Les données, l'entraînement et l'export web du modèle
+> (Phases 1 à 3) sont terminés ; l'application arrive ensuite.
 
 ## Pipeline de données
 
@@ -63,6 +63,27 @@ confiance ≥ 0,6), environ 90 % des dessins du test seraient validés.
 
 </details>
 
+## Export web (TensorFlow.js)
+
+[ml/src/export.py](ml/src/export.py) convertit le modèle en *graph model* TensorFlow.js : un
+graphe d'inférence figé, où chaque Conv + BatchNorm + ReLU est fusionné en une seule opération.
+Trois précisions de poids sont comparées. Elles sont exécutées par le vrai moteur TF.js
+([benchmark Node](ml/benchmark/benchmark.mjs)) sur 5 000 dessins du jeu de test :
+
+| Variante | Taille | Top-1 | Top-3 | Même top-1 que Keras | Latence |
+|---|---:|---:|---:|---:|---:|
+| float32 | 1 159 Ko | 92,50 % | 96,98 % | 100 % | 1,9 ms |
+| float16 | 587 Ko | 92,52 % | 96,98 % | 99,94 % | 1,8 ms |
+| **uint8** | **302 Ko** | 92,58 % | 96,94 % | 99,62 % | 1,8 ms |
+
+<sub>Latence : médiane d'une prédiction sur un dessin, backend WASM sous Node 22. Les écarts
+d'accuracy entre variantes sont du bruit à l'échelle de 5 000 images.</sub>
+
+La quantification uint8 divise la taille par 4 sans perte mesurable : **c'est la version retenue
+pour l'application**. La concordance de 100 % en float32 confirme que la conversion reproduit
+exactement le modèle Keras. Les modèles et [labels.json](ml/models/tfjs/labels.json) (ordre des
+classes, noms anglais et français, article) sont dans [ml/models/tfjs/](ml/models/tfjs/).
+
 ## Reproduire le pipeline ML
 
 Prérequis : Python 3.11 et environ 6 Go d'espace disque. Depuis la racine du repo, sous Windows :
@@ -80,6 +101,19 @@ python ml\src\evaluate.py          # métriques et figures dans ml\reports\
 
 `python ml\src\train.py --limit 20000 --epochs 2` lance un entraînement rapide pour vérifier
 l'installation.
+
+Export TensorFlow.js et benchmark (Node 22 requis) :
+
+```powershell
+# tensorflowjs s'installe sans ses dépendances : l'une d'elles n'existe pas sous Windows
+pip install -r ml\requirements-export.txt
+pip install --no-deps tensorflowjs==4.17.0
+
+python ml\src\export.py            # ml\models\tfjs\ + échantillon de test pour le benchmark
+cd ml\benchmark
+npm install
+npm run benchmark                  # écrit ml\reports\export_benchmark.json
+```
 
 Lancer les tests :
 
