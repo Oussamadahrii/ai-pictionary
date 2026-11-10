@@ -1,0 +1,9 @@
+# Fins de ligne LF partout (Prettier, CI Linux) ; Git ne convertit plus en CRLF sous Windows.
+* text=auto eol=lf
+
+# Fichiers binaires
+*.png binary
+*.bin binary
+*.npy binary
+*.npz binary
+*.keras binary
