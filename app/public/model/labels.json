@@ -1,0 +1,352 @@
+[
+  {
+    "index": 0,
+    "id": "airplane",
+    "en": "airplane",
+    "fr": "avion",
+    "article": "un"
+  },
+  {
+    "index": 1,
+    "id": "apple",
+    "en": "apple",
+    "fr": "pomme",
+    "article": "une"
+  },
+  {
+    "index": 2,
+    "id": "banana",
+    "en": "banana",
+    "fr": "banane",
+    "article": "une"
+  },
+  {
+    "index": 3,
+    "id": "bicycle",
+    "en": "bicycle",
+    "fr": "vélo",
+    "article": "un"
+  },
+  {
+    "index": 4,
+    "id": "birthday cake",
+    "en": "birthday cake",
+    "fr": "gâteau",
+    "article": "un"
+  },
+  {
+    "index": 5,
+    "id": "book",
+    "en": "book",
+    "fr": "livre",
+    "article": "un"
+  },
+  {
+    "index": 6,
+    "id": "butterfly",
+    "en": "butterfly",
+    "fr": "papillon",
+    "article": "un"
+  },
+  {
+    "index": 7,
+    "id": "cactus",
+    "en": "cactus",
+    "fr": "cactus",
+    "article": "un"
+  },
+  {
+    "index": 8,
+    "id": "camera",
+    "en": "camera",
+    "fr": "appareil photo",
+    "article": "un"
+  },
+  {
+    "index": 9,
+    "id": "candle",
+    "en": "candle",
+    "fr": "bougie",
+    "article": "une"
+  },
+  {
+    "index": 10,
+    "id": "car",
+    "en": "car",
+    "fr": "voiture",
+    "article": "une"
+  },
+  {
+    "index": 11,
+    "id": "carrot",
+    "en": "carrot",
+    "fr": "carotte",
+    "article": "une"
+  },
+  {
+    "index": 12,
+    "id": "castle",
+    "en": "castle",
+    "fr": "château",
+    "article": "un"
+  },
+  {
+    "index": 13,
+    "id": "cat",
+    "en": "cat",
+    "fr": "chat",
+    "article": "un"
+  },
+  {
+    "index": 14,
+    "id": "chair",
+    "en": "chair",
+    "fr": "chaise",
+    "article": "une"
+  },
+  {
+    "index": 15,
+    "id": "clock",
+    "en": "clock",
+    "fr": "horloge",
+    "article": "une"
+  },
+  {
+    "index": 16,
+    "id": "cloud",
+    "en": "cloud",
+    "fr": "nuage",
+    "article": "un"
+  },
+  {
+    "index": 17,
+    "id": "coffee cup",
+    "en": "coffee cup",
+    "fr": "tasse",
+    "article": "une"
+  },
+  {
+    "index": 18,
+    "id": "crown",
+    "en": "crown",
+    "fr": "couronne",
+    "article": "une"
+  },
+  {
+    "index": 19,
+    "id": "diamond",
+    "en": "diamond",
+    "fr": "diamant",
+    "article": "un"
+  },
+  {
+    "index": 20,
+    "id": "elephant",
+    "en": "elephant",
+    "fr": "éléphant",
+    "article": "un"
+  },
+  {
+    "index": 21,
+    "id": "envelope",
+    "en": "envelope",
+    "fr": "enveloppe",
+    "article": "une"
+  },
+  {
+    "index": 22,
+    "id": "eyeglasses",
+    "en": "eyeglasses",
+    "fr": "lunettes",
+    "article": "des"
+  },
+  {
+    "index": 23,
+    "id": "fish",
+    "en": "fish",
+    "fr": "poisson",
+    "article": "un"
+  },
+  {
+    "index": 24,
+    "id": "flower",
+    "en": "flower",
+    "fr": "fleur",
+    "article": "une"
+  },
+  {
+    "index": 25,
+    "id": "fork",
+    "en": "fork",
+    "fr": "fourchette",
+    "article": "une"
+  },
+  {
+    "index": 26,
+    "id": "guitar",
+    "en": "guitar",
+    "fr": "guitare",
+    "article": "une"
+  },
+  {
+    "index": 27,
+    "id": "hamburger",
+    "en": "hamburger",
+    "fr": "hamburger",
+    "article": "un"
+  },
+  {
+    "index": 28,
+    "id": "hammer",
+    "en": "hammer",
+    "fr": "marteau",
+    "article": "un"
+  },
+  {
+    "index": 29,
+    "id": "hat",
+    "en": "hat",
+    "fr": "chapeau",
+    "article": "un"
+  },
+  {
+    "index": 30,
+    "id": "headphones",
+    "en": "headphones",
+    "fr": "casque audio",
+    "article": "un"
+  },
+  {
+    "index": 31,
+    "id": "helicopter",
+    "en": "helicopter",
+    "fr": "hélicoptère",
+    "article": "un"
+  },
+  {
+    "index": 32,
+    "id": "house",
+    "en": "house",
+    "fr": "maison",
+    "article": "une"
+  },
+  {
+    "index": 33,
+    "id": "ice cream",
+    "en": "ice cream",
+    "fr": "glace",
+    "article": "une"
+  },
+  {
+    "index": 34,
+    "id": "key",
+    "en": "key",
+    "fr": "clé",
+    "article": "une"
+  },
+  {
+    "index": 35,
+    "id": "ladder",
+    "en": "ladder",
+    "fr": "échelle",
+    "article": "une"
+  },
+  {
+    "index": 36,
+    "id": "light bulb",
+    "en": "light bulb",
+    "fr": "ampoule",
+    "article": "une"
+  },
+  {
+    "index": 37,
+    "id": "lightning",
+    "en": "lightning",
+    "fr": "éclair",
+    "article": "un"
+  },
+  {
+    "index": 38,
+    "id": "moon",
+    "en": "moon",
+    "fr": "lune",
+    "article": "une"
+  },
+  {
+    "index": 39,
+    "id": "mushroom",
+    "en": "mushroom",
+    "fr": "champignon",
+    "article": "un"
+  },
+  {
+    "index": 40,
+    "id": "pizza",
+    "en": "pizza",
+    "fr": "pizza",
+    "article": "une"
+  },
+  {
+    "index": 41,
+    "id": "rainbow",
+    "en": "rainbow",
+    "fr": "arc-en-ciel",
+    "article": "un"
+  },
+  {
+    "index": 42,
+    "id": "scissors",
+    "en": "scissors",
+    "fr": "ciseaux",
+    "article": "des"
+  },
+  {
+    "index": 43,
+    "id": "snake",
+    "en": "snake",
+    "fr": "serpent",
+    "article": "un"
+  },
+  {
+    "index": 44,
+    "id": "snowman",
+    "en": "snowman",
+    "fr": "bonhomme de neige",
+    "article": "un"
+  },
+  {
+    "index": 45,
+    "id": "spider",
+    "en": "spider",
+    "fr": "araignée",
+    "article": "une"
+  },
+  {
+    "index": 46,
+    "id": "star",
+    "en": "star",
+    "fr": "étoile",
+    "article": "une"
+  },
+  {
+    "index": 47,
+    "id": "sun",
+    "en": "sun",
+    "fr": "soleil",
+    "article": "un"
+  },
+  {
+    "index": 48,
+    "id": "tree",
+    "en": "tree",
+    "fr": "arbre",
+    "article": "un"
+  },
+  {
+    "index": 49,
+    "id": "umbrella",
+    "en": "umbrella",
+    "fr": "parapluie",
+    "article": "un"
+  }
+]

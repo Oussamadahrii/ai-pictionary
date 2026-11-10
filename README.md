@@ -1,10 +1,16 @@
 # AI Pictionary
 
-Un jeu éducatif pour enfants : on dessine un mot imposé, et une IA essaie de deviner le dessin en
-temps réel. Le modèle tourne entièrement dans l'application, sans serveur.
+Une petite plateforme éducative pour enfants : on dessine, et une IA devine le dessin en temps
+réel. Le modèle tourne entièrement dans l'application, sans serveur.
 
-> Projet en cours de construction. Les données, l'entraînement et l'export web du modèle
-> (Phases 1 à 3) sont terminés ; l'application arrive ensuite.
+> Projet en cours de construction. Le pipeline ML (Phases 1 à 3) et le dessin libre avec l'IA en
+> direct (Phase 4) sont terminés ; les activités de jeu arrivent ensuite.
+
+<p align="center">
+  <img src="docs/accueil.png" alt="Accueil : une tuile par activité" width="260" />
+  &nbsp;&nbsp;
+  <img src="docs/dessin-libre.png" alt="Dessin libre : l'IA reconnaît une maison à 100 %" width="260" />
+</p>
 
 ## Pipeline de données
 
@@ -83,6 +89,66 @@ La quantification uint8 divise la taille par 4 sans perte mesurable : **c'est la
 pour l'application**. La concordance de 100 % en float32 confirme que la conversion reproduit
 exactement le modèle Keras. Les modèles et [labels.json](ml/models/tfjs/labels.json) (ordre des
 classes, noms anglais et français, article) sont dans [ml/models/tfjs/](ml/models/tfjs/).
+
+## Application
+
+Ionic React + TypeScript (strict) + Vite, avec Capacitor pour Android. L'enfant dessine au doigt
+ou à la souris, et une mascotte commente en direct à partir du top-3 du modèle (« Je vois… un chat ?
+Ou peut-être une pomme ? », puis « Je sais ! C'est un chat ! »).
+
+```
+traits (Pointer Events) → preprocess.ts → image 28×28 → TF.js (WebGL) → top-3 → phrase de l'IA
+```
+
+- **Dessin** ([DrawingCanvas.tsx](app/src/components/DrawingCanvas.tsx)) : Pointer Events (souris,
+  doigt et stylet avec une seule API), points intermédiaires récupérés via `getCoalescedEvents()`.
+  Le dessin est stocké comme une liste de traits dans un reducer pur, ce qui rend « Annuler » trivial.
+- **Inférence en direct** ([liveGuesser.ts](app/src/ml/liveGuesser.ts)) : au plus une prédiction
+  toutes les 300 ms pendant le dessin, tenseurs libérés avec `tf.tidy()`, réponses périmées ignorées.
+- **Chargement léger** : seuls les modules TF.js nécessaires à l'inférence sont importés
+  (core, converter, backends WebGL et CPU).
+
+### Un prétraitement vérifié contre le dataset
+
+Le point critique d'un tel projet : l'image envoyée au modèle doit ressembler exactement à celles de
+l'entraînement. [preprocess.ts](app/src/ml/preprocess.ts) redessine donc les **traits vectoriels**
+en 28×28 (et non les pixels de l'écran), comme Google l'a fait pour produire le dataset.
+
+Pour le vérifier, on rastérise avec ce code TypeScript 10 000 tracés Quick, Draw! dont on connaît
+l'image officielle, puis on les compare pixel par pixel et on mesure l'accuracy du modèle sur les
+**9 349 dessins jamais vus à l'entraînement** ([check-preprocess.ts](app/scripts/check-preprocess.ts)) :
+
+| Rendu | Corrélation avec l'image officielle | Top-1 | Top-3 |
+|---|---:|---:|---:|
+| Images officielles du dataset | — | 92,95 % | 97,29 % |
+| Trait 1 px, dessin 26 px | 0,799 | 73,73 % | 89,15 % |
+| Trait 2 px, dessin 26 px | 0,943 | 86,19 % | 95,33 % |
+| Trait 3 px, dessin 26 px | 0,816 | 62,37 % | 84,37 % |
+| **Trait 1,4 px, dessin 25 px (retenu)** | **0,995** | **92,50 %** | **97,04 %** |
+
+Un mauvais réglage du trait fait perdre jusqu'à 30 points d'accuracy sans aucune erreur visible :
+l'app « marcherait », mais mal. Le réglage retenu reproduit le rendu officiel presque pixel pour
+pixel, et le modèle s'y comporte comme sur les vraies images du dataset.
+
+### Lancer l'application
+
+Prérequis : Node 22.22 ou plus récent.
+
+```powershell
+cd app
+npm install
+npm run dev                # http://localhost:5173
+
+npm run test:unit          # Vitest : prétraitement, reducer, throttle, phrases de l'IA…
+npm run test:e2e           # Playwright (npx playwright install chromium la première fois)
+npm run lint
+npm run build
+```
+
+Après un nouvel export du modèle, `npm run sync-model` recopie le modèle uint8 et `labels.json` dans
+`app/public/model/` (un test vérifie que les deux copies restent identiques). Pour rejouer la
+vérification du prétraitement : `python ml/src/download_strokes.py`, puis
+`npm run check:preprocess` dans `app/`.
 
 ## Reproduire le pipeline ML
 
