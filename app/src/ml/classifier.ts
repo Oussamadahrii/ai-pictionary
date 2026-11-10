@@ -1,13 +1,15 @@
 /**
- * Chargement du modèle TF.js et prédiction. Seul fichier de l'app qui dépend de TensorFlow.js.
+ * Chargement du modèle TF.js et prédiction. Seul fichier de l'app qui dépend de TensorFlow.js :
+ * il n'est importé que dynamiquement (voir getClassifier.ts), donc hors du bundle principal.
  */
 import '@tensorflow/tfjs-backend-cpu';
 import '@tensorflow/tfjs-backend-webgl';
 import { loadGraphModel } from '@tensorflow/tfjs-converter';
 import * as tf from '@tensorflow/tfjs-core';
 
-import { parseLabels } from './labels';
+import { fetchLabels } from './labels';
 import type { Label } from './labels';
+import { MODEL_URL } from './modelUrl';
 
 export interface Classifier {
   readonly labels: readonly Label[];
@@ -34,14 +36,9 @@ async function selectBackend(): Promise<string> {
   throw new Error('Aucun backend TensorFlow.js disponible');
 }
 
-export async function loadClassifier(baseUrl = `${import.meta.env.BASE_URL}model/`): Promise<Classifier> {
+export async function loadClassifier(baseUrl = MODEL_URL): Promise<Classifier> {
   const backend = await selectBackend();
-  const [model, labelsResponse] = await Promise.all([
-    loadGraphModel(`${baseUrl}model.json`),
-    fetch(`${baseUrl}labels.json`),
-  ]);
-  if (!labelsResponse.ok) throw new Error(`labels.json introuvable (${labelsResponse.status})`);
-  const labels = parseLabels(await labelsResponse.json());
+  const [model, labels] = await Promise.all([loadGraphModel(`${baseUrl}model.json`), fetchLabels(baseUrl)]);
 
   const predict = async (image: Float32Array): Promise<Float32Array> => {
     // tf.tidy() libère tous les tenseurs intermédiaires créés dans la fonction : en WebGL, ils
@@ -61,15 +58,4 @@ export async function loadClassifier(baseUrl = `${import.meta.env.BASE_URL}model
   await predict(new Float32Array(28 * 28));
 
   return { labels, backend, predict };
-}
-
-let shared: Promise<Classifier> | null = null;
-
-/** Charge le modèle une seule fois pour toute l'app, même si plusieurs écrans le demandent. */
-export function getClassifier(): Promise<Classifier> {
-  shared ??= loadClassifier().catch((error: unknown) => {
-    shared = null; // permet de réessayer plus tard (réseau revenu…)
-    throw error;
-  });
-  return shared;
 }

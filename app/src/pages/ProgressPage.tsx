@@ -1,7 +1,7 @@
 import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 import { useEffect, useState } from 'react';
 
-import { getClassifier } from '../ml/classifier';
+import { fetchLabels } from '../ml/labels';
 import type { Label } from '../ml/labels';
 import { badges } from '../progress/progress';
 import { useProgress } from '../progress/progressContext';
@@ -13,12 +13,12 @@ const DEFAULT_TOTAL = 50;
 /** « Ma progression » : mots appris, meilleur score et badges. */
 const ProgressPage: React.FC = () => {
   const { progress } = useProgress();
-  // Les noms français des mots viennent des labels du modèle.
+  // Les noms français des mots viennent de labels.json (sans charger le modèle).
   const [labels, setLabels] = useState<readonly Label[]>([]);
   useEffect(() => {
     let active = true;
-    getClassifier()
-      .then((classifier) => active && setLabels(classifier.labels))
+    fetchLabels()
+      .then((loaded) => active && setLabels(loaded))
       .catch(() => undefined);
     return () => {
       active = false;

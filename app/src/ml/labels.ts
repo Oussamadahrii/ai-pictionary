@@ -1,3 +1,5 @@
+import { MODEL_URL } from './modelUrl';
+
 /** Une classe reconnue par le modèle, telle que décrite dans public/model/labels.json. */
 export interface Label {
   readonly index: number;
@@ -36,4 +38,11 @@ export function parseLabels(data: unknown): Label[] {
     if (!valid) throw new Error(`labels.json : entrée ${position} invalide`);
     return label as Label;
   });
+}
+
+/** Lit labels.json (sans charger TensorFlow.js : utile aux écrans qui n'ont besoin que des noms). */
+export async function fetchLabels(baseUrl: string = MODEL_URL): Promise<Label[]> {
+  const response = await fetch(`${baseUrl}labels.json`);
+  if (!response.ok) throw new Error(`labels.json introuvable (${response.status})`);
+  return parseLabels(await response.json());
 }
