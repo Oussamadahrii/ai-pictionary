@@ -1,0 +1,15 @@
+.practice__hint {
+  margin: 8px 0 0;
+  font-size: 1rem;
+}
+
+.practice__footer {
+  max-width: 560px;
+  margin: 16px auto 0;
+  text-align: center;
+}
+
+.practice__count {
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+}
