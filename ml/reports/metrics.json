@@ -1,0 +1,72 @@
+{
+  "test_size": 50000,
+  "top1_accuracy": 0.92976,
+  "top3_accuracy": 0.97266,
+  "parameters": 294226,
+  "worst_classes": {
+    "lune": 0.813,
+    "chapeau": 0.874,
+    "banane": 0.882,
+    "champignon": 0.89,
+    "éléphant": 0.89
+  },
+  "best_classes": {
+    "maison": 0.97,
+    "arc-en-ciel": 0.97,
+    "bougie": 0.967,
+    "pomme": 0.967,
+    "échelle": 0.966
+  },
+  "most_confused": [
+    {
+      "true": "lune",
+      "predicted": "banane",
+      "rate": 0.084
+    },
+    {
+      "true": "banane",
+      "predicted": "lune",
+      "rate": 0.067
+    },
+    {
+      "true": "soleil",
+      "predicted": "araignée",
+      "rate": 0.047
+    },
+    {
+      "true": "araignée",
+      "predicted": "soleil",
+      "rate": 0.035
+    },
+    {
+      "true": "lune",
+      "predicted": "pizza",
+      "rate": 0.033
+    },
+    {
+      "true": "château",
+      "predicted": "couronne",
+      "rate": 0.027
+    },
+    {
+      "true": "chapeau",
+      "predicted": "hamburger",
+      "rate": 0.026
+    },
+    {
+      "true": "champignon",
+      "predicted": "parapluie",
+      "rate": 0.026
+    },
+    {
+      "true": "chat",
+      "predicted": "éléphant",
+      "rate": 0.024
+    },
+    {
+      "true": "fleur",
+      "predicted": "arbre",
+      "rate": 0.023
+    }
+  ]
+}
