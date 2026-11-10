@@ -1,0 +1,72 @@
+.game__panel {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.15rem;
+}
+
+.game__panel h2 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.game__emoji {
+  margin: 8px 0 0;
+  font-size: 4rem;
+}
+
+.game__best {
+  font-weight: 600;
+  color: var(--ion-color-primary);
+}
+
+.game__timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.game__timer ion-progress-bar {
+  flex: 1;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.game__next {
+  max-width: 560px;
+  margin: 16px auto 0;
+}
+
+.game__recap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game__recap li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: var(--app-radius);
+  background: var(--app-paper);
+  box-shadow: 0 4px 0 var(--ion-color-danger-tint);
+  font-size: 0.95rem;
+}
+
+.game__recap li.game__recap-item--won {
+  box-shadow: 0 4px 0 var(--ion-color-success);
+}
+
+.game__recap .strokes-thumbnail {
+  width: 100%;
+  aspect-ratio: 1;
+  color: var(--app-ink);
+}
