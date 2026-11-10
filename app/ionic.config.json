@@ -1,0 +1,7 @@
+{
+  "name": "ai-pictionary",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
