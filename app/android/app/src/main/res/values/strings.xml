@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AI Pictionary</string>
+    <string name="title_activity_main">AI Pictionary</string>
+    <string name="package_name">com.oussamadahri.aipictionary</string>
+    <string name="custom_url_scheme">com.oussamadahri.aipictionary</string>
+</resources>

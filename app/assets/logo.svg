@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Logo AI Pictionary : un robot souriant qui dessine. Fond transparent : la couleur de fond
+       de l'icône est ajoutée par @capacitor/assets. -->
+  <!-- Réduit et recentré : Android découpe les icônes (cercle, goutte…) et n'affiche à coup sûr
+       que le centre. -->
+  <g transform="translate(512 512) scale(0.74) translate(-530 -540)"
+     stroke="#3b2a72" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <!-- antenne -->
+    <line x1="470" y1="250" x2="470" y2="185" />
+    <circle cx="470" cy="165" r="34" fill="#ffc83d" />
+    <!-- tête -->
+    <rect x="250" y="250" width="440" height="380" rx="110" fill="#ffffff" />
+    <!-- yeux -->
+    <circle cx="385" cy="410" r="42" fill="#3b2a72" stroke="none" />
+    <circle cx="555" cy="410" r="42" fill="#3b2a72" stroke="none" />
+    <circle cx="398" cy="396" r="13" fill="#ffffff" stroke="none" />
+    <circle cx="568" cy="396" r="13" fill="#ffffff" stroke="none" />
+    <!-- sourire et joues -->
+    <path d="M395 515 Q470 575 545 515" fill="none" />
+    <circle cx="320" cy="500" r="26" fill="#ff8fb1" stroke="none" />
+    <circle cx="620" cy="500" r="26" fill="#ff8fb1" stroke="none" />
+    <!-- trait dessiné par le crayon -->
+    <path d="M270 800 Q340 735 410 790 T545 775" fill="none" stroke="#ffffff" stroke-width="30" />
+    <!-- crayon -->
+    <g transform="rotate(35 700 700)">
+      <rect x="650" y="520" width="100" height="300" rx="18" fill="#ffc83d" />
+      <rect x="650" y="520" width="100" height="60" rx="18" fill="#ff5c8a" />
+      <path d="M650 820 L700 905 L750 820 Z" fill="#ffe2b8" />
+      <path d="M683 877 L700 905 L717 877 Z" fill="#3b2a72" stroke="none" />
+    </g>
+  </g>
+</svg>
