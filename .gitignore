@@ -28,3 +28,6 @@ app/android/.gradle/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Modèles Keras intermédiaires (seuls les exports TF.js finaux sont commités)
+ml/models/*.keras
