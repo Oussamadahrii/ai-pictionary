@@ -21,6 +21,9 @@ from preprocessing import Category, load_categories
 ML_DIR = Path(__file__).resolve().parents[1]
 MODEL_PATH = ML_DIR / "models" / "quickdraw_cnn.keras"
 EXPORT_DIR = ML_DIR / "models" / "tfjs"
+DATA_PATH = ML_DIR / "data" / "processed" / "quickdraw_50.npz"
+BENCHMARK_DIR = ML_DIR / "data" / "benchmark"
+BENCHMARK_SAMPLES = 5_000
 
 # Carte de quantification passée au converter : None = poids en float32 (référence).
 # float16 divise la taille par 2 ; uint8 par 4 (quantification affine, min/max par tenseur).
@@ -79,6 +82,23 @@ def export_variants(
     return exported
 
 
+def write_benchmark_data(
+    images, labels, keras_predictions, output_dir: Path, limit: int = BENCHMARK_SAMPLES
+) -> None:
+    """Écrit un échantillon du jeu de test en binaire brut, lisible simplement depuis Node.
+
+    images.bin : uint8 (N × 784) ; labels.bin et keras_top1.bin : uint8 (N).
+    """
+    import numpy as np
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    count = min(limit, len(labels))
+    np.ascontiguousarray(images[:count], dtype=np.uint8).tofile(output_dir / "images.bin")
+    np.asarray(labels[:count], dtype=np.uint8).tofile(output_dir / "labels.bin")
+    np.asarray(keras_predictions[:count], dtype=np.uint8).tofile(output_dir / "keras_top1.bin")
+    (output_dir / "meta.json").write_text(json.dumps({"count": count, "size": 28}), encoding="utf-8")
+
+
 def directory_size(path: Path) -> int:
     return sum(file.stat().st_size for file in path.rglob("*") if file.is_file())
 
@@ -103,6 +123,17 @@ def main() -> None:
     for name, path in exported.items():
         print(f"{name:>8} : {directory_size(path) / 1024:7.0f} Ko  ({path})")
     print(f"  labels : {labels_path}")
+
+    # Échantillon de test + prédictions Keras, pour le benchmark TF.js (ml/benchmark/).
+    import numpy as np
+
+    from train import to_model_input
+
+    with np.load(DATA_PATH) as data:
+        x_test, y_test = data["X_test"][:BENCHMARK_SAMPLES], data["y_test"][:BENCHMARK_SAMPLES]
+    keras_top1 = model.predict(to_model_input(x_test), batch_size=1024, verbose=0).argmax(axis=1)
+    write_benchmark_data(x_test, y_test, keras_top1, BENCHMARK_DIR)
+    print(f"benchmark : {BENCHMARK_DIR}")
 
 
 if __name__ == "__main__":

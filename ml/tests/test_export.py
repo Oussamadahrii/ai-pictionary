@@ -1,9 +1,10 @@
 import importlib.util
 import json
 
+import numpy as np
 import pytest
 
-from export import build_labels, directory_size, export_variants
+from export import build_labels, directory_size, export_variants, write_benchmark_data
 from model import build_model
 from preprocessing import Category
 
@@ -61,3 +62,16 @@ def test_weights_declare_their_quantization(exported):
     assert quantization_dtypes("float32") == {None}
     assert quantization_dtypes("float16") == {"float16"}
     assert quantization_dtypes("uint8") == {"uint8"}
+
+
+def test_benchmark_data_is_written_as_raw_bytes(tmp_path):
+    images = np.arange(3 * 28 * 28, dtype=np.int64).reshape(3, 28, 28) % 256
+    labels = np.array([4, 0, 2])
+
+    write_benchmark_data(images, labels, np.array([4, 1, 2]), tmp_path, limit=2)
+
+    assert json.loads((tmp_path / "meta.json").read_text(encoding="utf-8")) == {"count": 2, "size": 28}
+    raw = np.fromfile(tmp_path / "images.bin", dtype=np.uint8)
+    np.testing.assert_array_equal(raw, images[:2].reshape(-1))
+    np.testing.assert_array_equal(np.fromfile(tmp_path / "labels.bin", dtype=np.uint8), [4, 0])
+    np.testing.assert_array_equal(np.fromfile(tmp_path / "keras_top1.bin", dtype=np.uint8), [4, 1])
