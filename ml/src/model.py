@@ -10,6 +10,9 @@ IMAGE_SIZE = 28
 N_CLASSES = 50
 FILTERS = (32, 64, 128)
 DROPOUT = 0.3
+# Keras utilise 0.99 par défaut : les moyennes glissantes de la BatchNorm convergent alors trop
+# lentement et faussent l'inférence en début d'entraînement. 0.9 = valeur par défaut de PyTorch.
+BN_MOMENTUM = 0.9
 
 
 def conv_block(x: tf.Tensor, filters: int, name: str) -> tf.Tensor:
@@ -21,7 +24,7 @@ def conv_block(x: tf.Tensor, filters: int, name: str) -> tf.Tensor:
         x = tf.keras.layers.Conv2D(
             filters, 3, padding="same", use_bias=False, name=f"{name}_conv{i}"
         )(x)
-        x = tf.keras.layers.BatchNormalization(name=f"{name}_bn{i}")(x)
+        x = tf.keras.layers.BatchNormalization(momentum=BN_MOMENTUM, name=f"{name}_bn{i}")(x)
         x = tf.keras.layers.ReLU(name=f"{name}_relu{i}")(x)
     return tf.keras.layers.MaxPooling2D(2, name=f"{name}_pool")(x)
 
