@@ -1,43 +1,26 @@
 .home__header {
   text-align: center;
-  margin: 24px 0 28px;
+  margin: 12px 0 20px;
 }
 
 .home__title {
   margin: 0;
-  font-size: 2.6rem;
+  font-size: 2.4rem;
   font-weight: 700;
   color: var(--ion-color-primary);
 }
 
 .home__subtitle {
   margin: 4px 0 0;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
 }
 
-.home__activities {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+.home__layout {
+  display: flex;
+  flex-direction: column;
   gap: 16px;
   max-width: 720px;
   margin: 0 auto;
-}
-
-.home__activity {
-  box-sizing: border-box;
-  height: 100%; /* toutes les tuiles d'une même ligne ont la même hauteur */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 20px 12px;
-  border-radius: var(--app-radius);
-  background: var(--app-paper);
-  box-shadow: 0 6px 0 var(--app-border);
-  color: var(--app-ink);
-  text-align: center;
-  text-decoration: none;
-  transition: transform 0.15s ease;
 }
 
 .home__link {
@@ -45,13 +28,117 @@
   height: 100%;
 }
 
+/* Effet « bouton enfoncé » commun à toutes les tuiles. */
+.home__progress,
+.home__activity {
+  box-sizing: border-box;
+  border-radius: var(--app-radius);
+  box-shadow: 0 6px 0 var(--app-border);
+  color: var(--app-ink);
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.home__link:active .home__progress,
 .home__link:active .home__activity {
   transform: translateY(4px);
   box-shadow: 0 2px 0 var(--app-border);
 }
 
-.home__activity--soon {
-  opacity: 0.55;
+/* Carte de progression : un résumé, et l'accès à l'écran détaillé. */
+.home__progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 14px 18px;
+  background: var(--ion-color-warning);
+  box-shadow: 0 6px 0 var(--ion-color-warning-shade);
+  color: var(--ion-color-warning-contrast);
+}
+
+.home__link:active .home__progress {
+  box-shadow: 0 2px 0 var(--ion-color-warning-shade);
+}
+
+.home__progress-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.home__stats {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 1rem;
+}
+
+.home__stat strong {
+  font-size: 1.15rem;
+}
+
+.home__chevron {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+/* Activités : la phare et le dessin libre sur toute la largeur, les deux autres côte à côte. */
+.home__activities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home__link--featured,
+.home__link--wide {
+  grid-column: 1 / -1;
+}
+
+.home__activity {
+  height: 100%; /* les deux tuiles d'une même ligne ont la même hauteur */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 12px;
+  background: var(--app-paper);
+  text-align: center;
+}
+
+.home__activity-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Tuiles en longueur : emoji à gauche, texte à droite. */
+.home__activity--featured,
+.home__activity--wide {
+  flex-direction: row;
+  gap: 14px;
+  padding: 16px 18px;
+  text-align: start;
+}
+
+.home__activity--featured .home__activity-text,
+.home__activity--wide .home__activity-text {
+  flex: 1;
+}
+
+.home__activity--featured {
+  padding-block: 22px;
+  background: var(--ion-color-primary);
+  box-shadow: 0 6px 0 var(--ion-color-primary-shade);
+  color: var(--ion-color-primary-contrast);
+}
+
+.home__link:active .home__activity--featured {
+  box-shadow: 0 2px 0 var(--ion-color-primary-shade);
 }
 
 .home__emoji {
@@ -59,11 +146,35 @@
   line-height: 1.1;
 }
 
+.home__activity--featured .home__emoji {
+  font-size: 3.4rem;
+}
+
 .home__activity-title {
   font-size: 1.2rem;
   font-weight: 700;
 }
 
+.home__activity--featured .home__activity-title {
+  font-size: 1.45rem;
+}
+
 .home__activity-description {
   font-size: 0.95rem;
+}
+
+.home__play {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--app-paper);
+  color: var(--ion-color-primary);
+  font-weight: 700;
+}
+
+/* Très petit écran : le bouton « Jouer » passe sous le texte pour laisser la place au titre. */
+@media (max-width: 360px) {
+  .home__activity--featured {
+    flex-wrap: wrap;
+  }
 }
