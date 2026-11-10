@@ -1,0 +1,50 @@
+airplane;avion;un
+apple;pomme;une
+banana;banane;une
+bicycle;vélo;un
+birthday cake;gâteau;un
+book;livre;un
+butterfly;papillon;un
+cactus;cactus;un
+camera;appareil photo;un
+candle;bougie;une
+car;voiture;une
+carrot;carotte;une
+castle;château;un
+cat;chat;un
+chair;chaise;une
+clock;horloge;une
+cloud;nuage;un
+coffee cup;tasse;une
+crown;couronne;une
+diamond;diamant;un
+elephant;éléphant;un
+envelope;enveloppe;une
+eyeglasses;lunettes;des
+fish;poisson;un
+flower;fleur;une
+fork;fourchette;une
+guitar;guitare;une
+hamburger;hamburger;un
+hammer;marteau;un
+hat;chapeau;un
+headphones;casque audio;un
+helicopter;hélicoptère;un
+house;maison;une
+ice cream;glace;une
+key;clé;une
+ladder;échelle;une
+light bulb;ampoule;une
+lightning;éclair;un
+moon;lune;une
+mushroom;champignon;un
+pizza;pizza;une
+rainbow;arc-en-ciel;un
+scissors;ciseaux;des
+snake;serpent;un
+snowman;bonhomme de neige;un
+spider;araignée;une
+star;étoile;une
+sun;soleil;un
+tree;arbre;un
+umbrella;parapluie;un
