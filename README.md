@@ -1,16 +1,95 @@
 # AI Pictionary
 
-Une petite plateforme éducative pour enfants : on dessine, et une IA devine le dessin en temps
-réel. Le modèle tourne entièrement dans l'application, sans serveur.
+[![App](https://github.com/Oussamadahrii/ai-pictionary/actions/workflows/app.yml/badge.svg)](https://github.com/Oussamadahrii/ai-pictionary/actions/workflows/app.yml)
+[![ML](https://github.com/Oussamadahrii/ai-pictionary/actions/workflows/ml.yml/badge.svg)](https://github.com/Oussamadahrii/ai-pictionary/actions/workflows/ml.yml)
+[![Release](https://img.shields.io/github/v/release/Oussamadahrii/ai-pictionary?label=APK%20Android)](https://github.com/Oussamadahrii/ai-pictionary/releases/latest)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-> Projet en cours de construction. Le pipeline ML, l'application et ses activités (Phases 1 à 5)
-> sont terminés ; la CI, le déploiement web et l'APK Android arrivent ensuite.
+Une petite plateforme éducative pour enfants : on dessine, et une IA devine le dessin **en temps
+réel**. Le réseau de neurones tourne entièrement sur l'appareil, sans serveur ni compte.
+
+**[▶ Jouer dans le navigateur](https://ai-pictionary-omega.vercel.app)** ·
+**[📱 Télécharger l'APK Android](https://github.com/Oussamadahrii/ai-pictionary/releases/latest)**
 
 <p align="center">
-  <img src="docs/accueil.png" alt="Accueil : une tuile par activité" width="260" />
-  &nbsp;&nbsp;
-  <img src="docs/dessin-libre.png" alt="Dessin libre : l'IA reconnaît une maison à 100 %" width="260" />
+  <img src="docs/demo.gif" alt="Démo : l'enfant dessine un marteau, l'IA croit d'abord voir une fourchette, puis trouve le marteau" width="300" />
 </p>
+
+- **Un CNN entraîné sur 400 000 dessins** du dataset Quick, Draw! (50 catégories) :
+  **93 % de bonnes réponses** du premier coup, 97 % dans le top 3.
+- **Exporté en TensorFlow.js** et quantifié : **302 Ko**, une prédiction en ~2 ms.
+- **Une seule base de code** (Ionic React + TypeScript strict) pour le web et pour Android (Capacitor).
+- **Testé de bout en bout** : pytest, 102 tests Vitest, et un test Playwright qui **gagne une
+  partie entière** en rejouant de vrais dessins. CI GitHub Actions à chaque push.
+
+## Sommaire
+
+- [Les activités](#les-activités)
+- [Architecture](#architecture)
+- [Pipeline de données](#pipeline-de-données)
+- [Modèle](#modèle)
+- [Export web (TensorFlow.js)](#export-web-tensorflowjs)
+- [Application](#application)
+- [Qualité et livraison](#qualité-et-livraison)
+- [Installer l'APK Android](#installer-lapk-android)
+- [Lancer le projet](#lancer-le-projet)
+- [Crédits et licence](#crédits-et-licence)
+
+## Les activités
+
+| Activité | Principe |
+|---|---|
+| ⏱️ **Devine mon dessin** | 6 mots imposés, 20 secondes chacun. Manche gagnée si l'IA place le mot en premier avec au moins 60 % de confiance ; 10 points par seconde restante. Récapitulatif des 6 dessins et de ce que l'IA a cru voir, meilleur score sauvegardé. |
+| 📚 **Apprends les mots** | Des séries de 5 mots avec leur article (« une pomme »), lus à voix haute, à dessiner sans chrono. Indices pour les mots que le modèle confond le plus, bilan en fin de série. |
+| 🌍 **Dessine en anglais** | Le mot est donné et prononcé en anglais ; la traduction est révélée quand l'IA reconnaît le dessin. |
+| 🎨 **Dessin libre** | On dessine ce qu'on veut ; la mascotte commente en direct. |
+| ⭐ **Ma progression** | Mots appris en français et en anglais, meilleur score, 6 badges. |
+
+<p align="center">
+  <img src="docs/accueil.png" alt="Accueil : progression en haut, Devine mon dessin mis en avant, puis les autres activités" width="200" />
+  &nbsp;
+  <img src="docs/jeu.png" alt="Devine mon dessin : l'IA reconnaît une pomme, +190 points" width="200" />
+  &nbsp;
+  <img src="docs/fin-de-partie.png" alt="Fin de partie : 1160 points sur 1200, nouveau record, les dessins et ce que l'IA a vu" width="200" />
+</p>
+<p align="center">
+  <img src="docs/anglais.png" alt="Dessine en anglais : ice cream, en français une glace" width="200" />
+  &nbsp;
+  <img src="docs/dessin-libre.png" alt="Dessin libre : l'IA reconnaît une maison à 100 %" width="200" />
+  &nbsp;
+  <img src="docs/progression.png" alt="Ma progression : compteurs et badges" width="200" />
+</p>
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph ML["Pipeline ML · Python"]
+    A["Quick, Draw!<br/>50 catégories"] --> B["preprocessing.py<br/>500 000 images 28×28"]
+    B --> C["train.py<br/>CNN Keras"]
+    C --> D["export.py<br/>TF.js uint8 · 302 Ko"]
+  end
+  subgraph APP["App · Ionic React + TypeScript"]
+    E["Canvas<br/>Pointer Events"] --> F["preprocess.ts<br/>traits → image 28×28"]
+    F --> G["TF.js · WebGL<br/>toutes les 300 ms"]
+    G --> H["Reducers purs<br/>jeu · mots · progression"]
+  end
+  D -- "model.json + labels.json" --> G
+  APP --> W["🌐 Web · Vercel"]
+  APP --> M["📱 Android · Capacitor"]
+```
+
+```
+ml/                  pipeline Python : données, entraînement, évaluation, export, tests pytest
+  models/tfjs/       modèles TF.js exportés (float32, float16, uint8) + labels.json
+  reports/           métriques et figures
+app/                 application Ionic React + Capacitor
+  src/ml/            prétraitement, chargement du modèle, inférence en direct
+  src/game/ words/   logique des activités (reducers purs)
+  e2e/               tests Playwright
+  android/           projet Android généré par Capacitor
+.github/workflows/   CI (ML, app) et publication de l'APK signé
+```
 
 ## Pipeline de données
 
@@ -30,7 +109,7 @@ Chaque classe contribue autant que les autres, malgré des fichiers bruts allant
 ![Exemples de dessins par catégorie](ml/reports/examples.png)
 
 L'[exploration](ml/notebooks/01_exploration.ipynb) mesure aussi le format exact des images (dessin
-mis à l'échelle sur 26 px, centré sur sa boîte englobante, bords anticrénelés). L'application devra
+mis à l'échelle sur 26 px, centré sur sa boîte englobante, bords anticrénelés). L'application doit
 reproduire ce format pour que ses prédictions restent fiables.
 
 ## Modèle
@@ -96,42 +175,24 @@ Ionic React + TypeScript (strict) + Vite, avec Capacitor pour Android. L'enfant 
 ou à la souris, et une mascotte commente en direct à partir du top-3 du modèle (« Je vois… un chat ?
 Ou peut-être une pomme ? », puis « Je sais ! C'est un chat ! »).
 
-```
-traits (Pointer Events) → preprocess.ts → image 28×28 → TF.js (WebGL) → top-3 → phrase de l'IA
-```
-
 - **Dessin** ([DrawingCanvas.tsx](app/src/components/DrawingCanvas.tsx)) : Pointer Events (souris,
   doigt et stylet avec une seule API), points intermédiaires récupérés via `getCoalescedEvents()`.
   Le dessin est stocké comme une liste de traits dans un reducer pur, ce qui rend « Annuler » trivial.
 - **Inférence en direct** ([liveGuesser.ts](app/src/ml/liveGuesser.ts)) : au plus une prédiction
   toutes les 300 ms pendant le dessin, tenseurs libérés avec `tf.tidy()`, réponses périmées ignorées.
-- **Chargement léger** : seuls les modules TF.js nécessaires à l'inférence sont importés
-  (core, converter, backends WebGL et CPU).
-
-### Les activités
-
-| Activité | Principe |
-|---|---|
-| 🎨 **Dessin libre** | On dessine ce qu'on veut ; l'IA commente en direct. |
-| ⏱️ **Devine mon dessin** | 6 mots imposés, 20 secondes chacun. Manche gagnée si l'IA place le mot en premier avec au moins 60 % de confiance ; 10 points par seconde restante. Récapitulatif des 6 dessins et de ce que l'IA a cru voir, meilleur score sauvegardé. |
-| 📚 **Apprends les mots** | Un mot avec son article (« une pomme »), lu à voix haute, à dessiner sans chrono. Indices pour les mots que le modèle confond le plus. |
-| 🌍 **Dessine en anglais** | Le mot est donné et prononcé en anglais ; la traduction est révélée quand l'IA reconnaît le dessin. |
-| ⭐ **Ma progression** | Mots appris en français et en anglais, meilleur score, badges. |
-
-<p align="center">
-  <img src="docs/jeu.png" alt="Devine mon dessin : une manche perdue, l'IA a cru voir une carotte" width="220" />
-  &nbsp;
-  <img src="docs/anglais.png" alt="Dessine en anglais : lightning, en français un éclair" width="220" />
-  &nbsp;
-  <img src="docs/progression.png" alt="Ma progression : compteurs et badges" width="220" />
-</p>
-
-Chaque activité a sa logique dans un **reducer pur** ([game.ts](app/src/game/game.ts),
-[practice.ts](app/src/words/practice.ts), [progress.ts](app/src/progress/progress.ts)). Le temps
-n'y est jamais lu : la page envoie des actions `tick`, ce qui permet de tester une partie entière
-en quelques millisecondes. La progression est partagée entre les écrans par un Context React et
-sauvegardée avec Capacitor Preferences (stockage natif sur Android, `localStorage` sur le web).
-La vibration de victoire (Capacitor Haptics) n'est active que dans l'app mobile.
+- **Chargement à la demande** : seuls les modules TF.js utiles à l'inférence sont importés (core,
+  converter, backends WebGL et CPU), et seulement à l'ouverture d'un écran de dessin. L'accueil
+  s'affiche sans attendre TF.js (790 Ko chargés à part).
+- **Logique des activités** dans des **reducers purs** ([game.ts](app/src/game/game.ts),
+  [practice.ts](app/src/words/practice.ts), [progress.ts](app/src/progress/progress.ts)). Le temps
+  n'y est jamais lu : la page envoie des actions `tick`, ce qui permet de tester une partie entière
+  en quelques millisecondes.
+- **Progression** partagée entre les écrans par un Context React et sauvegardée avec Capacitor
+  Preferences (stockage natif sur Android, `localStorage` sur le web).
+- **Spécificités mobiles**, isolées dans [src/platform/](app/src/platform/) : synthèse vocale
+  native (la Web Speech API est peu fiable dans la WebView Android), vibration de victoire, bouton
+  retour d'Android (confirmation avant de quitter une partie, double appui pour fermer l'app),
+  barres système et police embarquée pour fonctionner hors ligne.
 
 ### Un prétraitement vérifié contre le dataset
 
@@ -155,20 +216,47 @@ Un mauvais réglage du trait fait perdre jusqu'à 30 points d'accuracy sans aucu
 l'app « marcherait », mais mal. Le réglage retenu reproduit le rendu officiel presque pixel pour
 pixel, et le modèle s'y comporte comme sur les vraies images du dataset.
 
-### Une partie entière testée de bout en bout
+## Qualité et livraison
 
-Le test Playwright [game.spec.ts](app/e2e/game.spec.ts) joue et **gagne** une vraie partie de
-« Devine mon dessin » dans Chrome (format téléphone). À chaque manche, il lit le mot imposé et
-rejoue à la souris un vrai dessin Quick, Draw! de ce mot. Toute la chaîne est donc vérifiée :
-Pointer Events, canvas, prétraitement, modèle TF.js, règles du jeu, écran de fin et record
-enregistré dans la progression.
+| Niveau | Outil | Ce qui est vérifié |
+|---|---|---|
+| ML | pytest (50 tests) | découpage des données, prétraitement, modèle, entraînement, export TF.js |
+| Unitaire | Vitest (102 tests) | prétraitement, règles du jeu, séries de mots, progression, badges, phrases de l'IA |
+| Bout en bout | Playwright (Chrome, format téléphone) | navigation, confirmation de sortie, bilan des séries, **une partie entière gagnée** |
+| Statique | ESLint, Prettier, TypeScript strict | style, imports, règles des hooks React, types |
 
-Les 50 dessins rejoués ([drawings.json](app/e2e/fixtures/drawings.json), 15 Ko) sont choisis par
+Le test [game.spec.ts](app/e2e/game.spec.ts) joue et **gagne** une vraie partie de « Devine mon
+dessin ». À chaque manche, il lit le mot imposé et rejoue à la souris un vrai dessin Quick, Draw! de
+ce mot : Pointer Events, canvas, prétraitement, modèle TF.js, règles du jeu, écran de fin et record
+enregistré sont vérifiés d'un bout à l'autre. Les 50 dessins rejoués
+([drawings.json](app/e2e/fixtures/drawings.json), 15 Ko) sont choisis par
 [build-e2e-drawings.ts](app/scripts/build-e2e-drawings.ts) parmi les dessins **jamais vus à
-l'entraînement**, et reconnus par l'app avec au moins 90 % de confiance : le test reste fiable
-quel que soit le tirage des mots.
+l'entraînement** et reconnus avec au moins 90 % de confiance : le test reste fiable quel que soit
+le tirage des mots.
 
-### Lancer l'application
+**Intégration continue** ([.github/workflows/](.github/workflows/)) :
+
+- [ml.yml](.github/workflows/ml.yml) : pytest, quand `ml/` change ;
+- [app.yml](.github/workflows/app.yml) : lint, tests unitaires, build puis Playwright, quand `app/` change ;
+- [release.yml](.github/workflows/release.yml) : à chaque tag `vX.Y.Z`, construit l'APK, le signe
+  avec une clé stockée dans les secrets GitHub (jamais dans le repo), vérifie la signature et le
+  publie dans une GitHub Release.
+
+**Déploiement web** : Vercel reconstruit le site à chaque push sur `main`
+([vercel.json](app/vercel.json) gère les URL de l'app et le cache).
+
+## Installer l'APK Android
+
+1. Sur le téléphone (Android 7 ou plus récent), ouvrir la
+   [dernière release](https://github.com/Oussamadahrii/ai-pictionary/releases/latest) et
+   télécharger `ai-pictionary-vX.Y.Z.apk`.
+2. Ouvrir le fichier. Android demande d'autoriser l'installation depuis le navigateur
+   (« Sources inconnues ») : l'app n'est pas publiée sur le Play Store.
+3. Lancer **AI Pictionary**. Tout fonctionne hors ligne.
+
+## Lancer le projet
+
+### L'application
 
 Prérequis : Node 22.22 ou plus récent.
 
@@ -177,10 +265,18 @@ cd app
 npm install
 npm run dev                # http://localhost:5173
 
-npm run test:unit          # Vitest : prétraitement, règles du jeu, progression, phrases de l'IA…
+npm run test:unit          # Vitest
 npm run test:e2e           # Playwright (npx playwright install chromium la première fois)
 npm run lint
 npm run build
+```
+
+Pour lancer l'app sur un téléphone Android branché en USB (Android Studio installé) :
+
+```powershell
+npm run build
+npx cap sync android
+npx cap run android
 ```
 
 Après un nouvel export du modèle, `npm run sync-model` recopie le modèle uint8 et `labels.json` dans
@@ -188,7 +284,7 @@ Après un nouvel export du modèle, `npm run sync-model` recopie le modèle uint
 vérification du prétraitement : `python ml/src/download_strokes.py`, puis
 `npm run check:preprocess` dans `app/`.
 
-## Reproduire le pipeline ML
+### Le pipeline ML
 
 Prérequis : Python 3.11 et environ 6 Go d'espace disque. Depuis la racine du repo, sous Windows :
 
@@ -219,9 +315,12 @@ npm install
 npm run benchmark                  # écrit ml\reports\export_benchmark.json
 ```
 
-Lancer les tests :
+Tests : `cd ml` puis `pytest`.
 
-```powershell
-cd ml
-pytest
-```
+## Crédits et licence
+
+- **Dessins** : [Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset) de
+  Google, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ils servent à
+  l'entraînement du modèle et aux tests E2E ([drawings.json](app/e2e/fixtures/drawings.json)).
+- **Police** : [Fredoka](https://fonts.google.com/specimen/Fredoka), sous licence SIL Open Font License.
+- **Code** : sous licence [MIT](LICENSE), © 2026 Oussama Dahri.
