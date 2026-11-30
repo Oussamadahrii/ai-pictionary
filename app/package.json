@@ -17,15 +17,19 @@
     "test:unit:watch": "vitest",
     "test:e2e": "playwright test",
     "sync-model": "node scripts/sync-model.mjs",
-    "check:preprocess": "node scripts/check-preprocess.ts"
+    "check:preprocess": "node scripts/check-preprocess.ts",
+    "build:e2e-drawings": "node scripts/build-e2e-drawings.ts"
   },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "8.0.2",
+    "@capacitor/android": "8.6.0",
     "@capacitor/app": "8.1.2",
     "@capacitor/core": "8.6.0",
     "@capacitor/haptics": "8.0.2",
     "@capacitor/keyboard": "8.0.6",
     "@capacitor/preferences": "8.0.1",
     "@capacitor/status-bar": "8.0.4",
+    "@fontsource/fredoka": "5.3.0",
     "@ionic/react": "^9.0.0",
     "@ionic/react-router": "^9.0.0",
     "@tensorflow/tfjs-backend-cpu": "4.22.0",

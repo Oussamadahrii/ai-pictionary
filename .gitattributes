@@ -7,3 +7,7 @@
 *.npy binary
 *.npz binary
 *.keras binary
+
+# Scripts Windows : CRLF obligatoire
+*.bat text eol=crlf
+*.cmd text eol=crlf

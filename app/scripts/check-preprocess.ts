@@ -12,75 +12,17 @@
 // Usage : npm run check:preprocess [-- --configs 1.4:25,1.5:26]   (épaisseur:taille du dessin)
 // Node ≥ 22.18 exécute ce fichier TypeScript directement (suppression des types à la volée).
 
-import '@tensorflow/tfjs-backend-cpu';
-import { setWasmPaths } from '@tensorflow/tfjs-backend-wasm';
-import { loadGraphModel } from '@tensorflow/tfjs-converter';
 import type { GraphModel } from '@tensorflow/tfjs-converter';
 import * as tf from '@tensorflow/tfjs-core';
-import { readFile, writeFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
-import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
 import { DEFAULT_OPTIONS, preprocess } from '../src/ml/preprocess.ts';
-import type { Stroke } from '../src/ml/preprocess.ts';
 
-const APP_DIR = join(dirname(fileURLToPath(import.meta.url)), '..');
-const STROKES_DIR = join(APP_DIR, '..', 'ml', 'data', 'strokes');
-const MODEL_DIR = join(APP_DIR, 'public', 'model');
+import { APP_DIR, PIXELS, loadModel, loadSamples, selectWasmBackend } from './lib/quickdraw.ts';
+
 const REPORT_PATH = join(APP_DIR, '..', 'ml', 'reports', 'preprocess_parity.json');
-const PIXELS = 28 * 28;
-const TRAIN = 0;
-const VAL = 1;
 const BATCH_SIZE = 500;
-
-interface Meta {
-  classes: string[];
-  per_class: number;
-}
-
-interface Sample {
-  label: number;
-  strokes: Stroke[];
-  reference: Float32Array;
-  heldOut: boolean;
-}
-
-/** Charge le graph model depuis le disque (tf.loadGraphModel n'accepte sinon que des URL). */
-async function loadModel(): Promise<GraphModel> {
-  const modelJson = JSON.parse(await readFile(join(MODEL_DIR, 'model.json'), 'utf-8'));
-  const weightSpecs = [];
-  const buffers = [];
-  for (const group of modelJson.weightsManifest) {
-    weightSpecs.push(...group.weights);
-    for (const path of group.paths) buffers.push(await readFile(join(MODEL_DIR, path)));
-  }
-  const weightData = new Uint8Array(Buffer.concat(buffers)).buffer;
-  return loadGraphModel({ load: async () => ({ ...modelJson, weightSpecs, weightData }) });
-}
-
-async function loadSamples(): Promise<{ classes: string[]; samples: Sample[] }> {
-  const meta: Meta = JSON.parse(await readFile(join(STROKES_DIR, 'meta.json'), 'utf-8'));
-  const references = new Uint8Array(await readFile(join(STROKES_DIR, 'references.bin')));
-  const splits = new Uint8Array(await readFile(join(STROKES_DIR, 'splits.bin')));
-  const samples: Sample[] = [];
-  for (const [label, name] of meta.classes.entries()) {
-    const lines = (await readFile(join(STROKES_DIR, `${name}.ndjson`), 'utf-8')).trim().split('\n');
-    lines.slice(0, meta.per_class).forEach((line, index) => {
-      const drawing: number[][][] = JSON.parse(line).drawing;
-      const position = label * meta.per_class + index;
-      const reference = new Float32Array(PIXELS);
-      for (let p = 0; p < PIXELS; p++) reference[p] = references[position * PIXELS + p] / 255;
-      samples.push({
-        label,
-        strokes: drawing.map(([xs, ys]) => xs.map((x, i) => ({ x, y: ys[i] }))),
-        reference,
-        heldOut: splits[position] !== TRAIN && splits[position] !== VAL,
-      });
-    });
-  }
-  return { classes: meta.classes, samples };
-}
 
 function pixelAgreement(images: Float32Array[], references: Float32Array[]) {
   let absoluteError = 0;
@@ -141,9 +83,7 @@ async function main() {
     .map((pair) => pair.split(':').map(Number))
     .map(([lineWidth, drawingSize]) => ({ lineWidth, drawingSize }));
 
-  const wasmDir = dirname(createRequire(import.meta.url).resolve('@tensorflow/tfjs-backend-wasm'));
-  setWasmPaths(pathToFileURL(wasmDir).href + '/');
-  await tf.setBackend('wasm');
+  await selectWasmBackend();
   const model = await loadModel();
   const { classes, samples } = await loadSamples();
   const heldOut = samples.filter((sample) => sample.heldOut);

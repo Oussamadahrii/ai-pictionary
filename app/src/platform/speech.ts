@@ -1,10 +1,13 @@
 /**
- * Lecture à voix haute des mots, avec la synthèse vocale du navigateur (Web Speech API) :
- * gratuite, hors ligne, sans serveur. Utile pour un enfant qui ne lit pas encore bien.
+ * Lecture à voix haute des mots : utile pour un enfant qui ne lit pas encore bien.
  *
- * Les écrans n'appellent que speak() et canSpeak() : sur Android, si la WebView ne gère pas la
- * synthèse vocale, il suffira de changer l'implémentation ici (plugin Capacitor natif).
+ * - Sur le web : synthèse vocale du navigateur (Web Speech API), gratuite et hors ligne.
+ * - Dans l'app Android : plugin Capacitor natif, car la WebView Android gère mal la Web Speech API.
+ *
+ * Les écrans n'appellent que speak() et canSpeak(), sans savoir quelle voix est utilisée.
  */
+import { Capacitor } from '@capacitor/core';
+import { TextToSpeech } from '@capacitor-community/text-to-speech';
 
 export type SpeechLanguage = 'fr-FR' | 'en-GB';
 
@@ -23,8 +26,22 @@ function browserEnvironment(): SpeechEnvironment | null {
   return { synth: window.speechSynthesis, createUtterance: (text) => new SpeechSynthesisUtterance(text) };
 }
 
-export function canSpeak(environment: SpeechEnvironment | null = browserEnvironment()): boolean {
+export function canSpeak(): boolean {
+  return Capacitor.isNativePlatform() || canSpeakWeb();
+}
+
+export function canSpeakWeb(environment: SpeechEnvironment | null = browserEnvironment()): boolean {
   return environment !== null;
+}
+
+/** Lit `text` dans la langue demandée ; renvoie false si aucune synthèse vocale n'est disponible. */
+export function speak(text: string, language: SpeechLanguage): boolean {
+  if (!Capacitor.isNativePlatform()) return speakWeb(text, language);
+  // stop() coupe la lecture précédente, comme cancel() sur le web.
+  void TextToSpeech.stop()
+    .then(() => TextToSpeech.speak({ text, lang: language, rate: SPEECH_RATE }))
+    .catch(() => undefined); // pas de voix installée pour cette langue : on reste silencieux
+  return true;
 }
 
 /** Choisit une voix de la bonne langue (« en-GB », sinon n'importe quel « en-… »). */
@@ -39,8 +56,8 @@ export function pickVoice(
   );
 }
 
-/** Lit `text` dans la langue demandée ; renvoie false si la synthèse vocale est indisponible. */
-export function speak(
+/** Version web : Web Speech API. */
+export function speakWeb(
   text: string,
   language: SpeechLanguage,
   environment: SpeechEnvironment | null = browserEnvironment(),

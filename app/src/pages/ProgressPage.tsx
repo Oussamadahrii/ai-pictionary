@@ -1,31 +1,29 @@
-import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import { IonContent, IonPage } from '@ionic/react';
 import { useEffect, useState } from 'react';
 
-import { getClassifier } from '../ml/classifier';
+import AppHeader from '../components/AppHeader';
+import { fetchLabels } from '../ml/labels';
 import type { Label } from '../ml/labels';
-import { badges } from '../progress/progress';
+import { WORD_COUNT, badges } from '../progress/progress';
 import { useProgress } from '../progress/progressContext';
 import './ProgressPage.css';
-
-/** Nombre de mots si le modèle n'est pas encore chargé (cohérent avec ml/categories.txt). */
-const DEFAULT_TOTAL = 50;
 
 /** « Ma progression » : mots appris, meilleur score et badges. */
 const ProgressPage: React.FC = () => {
   const { progress } = useProgress();
-  // Les noms français des mots viennent des labels du modèle.
+  // Les noms français des mots viennent de labels.json (sans charger le modèle).
   const [labels, setLabels] = useState<readonly Label[]>([]);
   useEffect(() => {
     let active = true;
-    getClassifier()
-      .then((classifier) => active && setLabels(classifier.labels))
+    fetchLabels()
+      .then((loaded) => active && setLabels(loaded))
       .catch(() => undefined);
     return () => {
       active = false;
     };
   }, []);
 
-  const total = labels.length || DEFAULT_TOTAL;
+  const total = labels.length || WORD_COUNT;
   const nameOf = (id: string) => labels.find((label) => label.id === id)?.fr ?? id;
   const counters = [
     { emoji: '📚', value: `${progress.learned.fr.length} / ${total}`, label: 'mots appris' },
@@ -36,14 +34,7 @@ const ProgressPage: React.FC = () => {
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar>
-          <IonButtons slot="start">
-            <IonBackButton defaultHref="/accueil" text="" />
-          </IonButtons>
-          <IonTitle>Ma progression</IonTitle>
-        </IonToolbar>
-      </IonHeader>
+      <AppHeader title="Ma progression" />
       <IonContent className="ion-padding">
         <ul className="progress__counters">
           {counters.map(({ emoji, value, label }) => (

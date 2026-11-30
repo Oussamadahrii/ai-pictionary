@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-import { getClassifier } from '../ml/classifier';
 import type { Classifier } from '../ml/classifier';
+import { getClassifier } from '../ml/getClassifier';
 
 export type ClassifierState =
   | { readonly status: 'loading' }
