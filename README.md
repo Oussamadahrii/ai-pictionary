@@ -155,6 +155,19 @@ Un mauvais réglage du trait fait perdre jusqu'à 30 points d'accuracy sans aucu
 l'app « marcherait », mais mal. Le réglage retenu reproduit le rendu officiel presque pixel pour
 pixel, et le modèle s'y comporte comme sur les vraies images du dataset.
 
+### Une partie entière testée de bout en bout
+
+Le test Playwright [game.spec.ts](app/e2e/game.spec.ts) joue et **gagne** une vraie partie de
+« Devine mon dessin » dans Chrome (format téléphone). À chaque manche, il lit le mot imposé et
+rejoue à la souris un vrai dessin Quick, Draw! de ce mot. Toute la chaîne est donc vérifiée :
+Pointer Events, canvas, prétraitement, modèle TF.js, règles du jeu, écran de fin et record
+enregistré dans la progression.
+
+Les 50 dessins rejoués ([drawings.json](app/e2e/fixtures/drawings.json), 15 Ko) sont choisis par
+[build-e2e-drawings.ts](app/scripts/build-e2e-drawings.ts) parmi les dessins **jamais vus à
+l'entraînement**, et reconnus par l'app avec au moins 90 % de confiance : le test reste fiable
+quel que soit le tirage des mots.
+
 ### Lancer l'application
 
 Prérequis : Node 22.22 ou plus récent.
